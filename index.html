@@ -1,0 +1,1638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Office Mastery — Learn Microsoft 365</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@400;500&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0c0e13;
+  --surface: #13161e;
+  --surface2: #1a1e2a;
+  --surface3: #212636;
+  --border: #252b3b;
+  --border2: #2e3549;
+  --outlook: #0078d4;
+  --excel: #217346;
+  --word: #2b579a;
+  --ppt: #d24726;
+  --text: #e6e9f2;
+  --text-muted: #7a8299;
+  --text-dim: #444c63;
+  --radius: 12px;
+  --beg: #4ade80;
+  --int: #fb923c;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden}
+
+/* ── Layout ── */
+.app{display:flex;min-height:100vh}
+
+/* ── Sidebar ── */
+.sidebar{
+  width:272px;flex-shrink:0;
+  background:var(--surface);
+  border-right:1px solid var(--border);
+  display:flex;flex-direction:column;
+  position:sticky;top:0;height:100vh;overflow-y:auto;
+  transition:width 0.2s;
+}
+.sidebar-top{padding:24px 20px 18px;border-bottom:1px solid var(--border)}
+.logo{font-family:'Syne',sans-serif;font-size:17px;font-weight:800;letter-spacing:-0.3px}
+.logo span{color:var(--text-muted);font-weight:400}
+.tagline{font-size:11px;color:var(--text-dim);margin-top:3px;font-family:'DM Mono',monospace}
+
+/* Level switcher */
+.level-switch{display:flex;gap:6px;padding:14px 16px;border-bottom:1px solid var(--border)}
+.lv-btn{
+  flex:1;padding:7px 0;border-radius:7px;border:1px solid var(--border2);
+  background:none;font-size:12px;font-weight:500;cursor:pointer;
+  color:var(--text-muted);transition:all 0.15s;font-family:'DM Sans',sans-serif;
+}
+.lv-btn.active-beg{background:rgba(74,222,128,0.12);border-color:rgba(74,222,128,0.35);color:var(--beg)}
+.lv-btn.active-int{background:rgba(251,146,60,0.12);border-color:rgba(251,146,60,0.35);color:var(--int)}
+
+.nav-section{padding:10px 12px 4px}
+.nav-label{font-size:10px;font-family:'DM Mono',monospace;letter-spacing:1.5px;color:var(--text-dim);padding:0 6px;margin-bottom:4px;text-transform:uppercase}
+.nav-btn{
+  display:flex;align-items:center;gap:10px;width:100%;padding:9px 10px;
+  border-radius:8px;border:none;background:none;cursor:pointer;
+  font-size:13.5px;color:var(--text-muted);text-align:left;transition:all 0.15s;
+}
+.nav-btn:hover{background:var(--surface2);color:var(--text)}
+.nav-btn.active{background:var(--surface2);color:var(--text);font-weight:500}
+.nav-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.dot-o{background:var(--outlook)}.dot-e{background:var(--excel)}.dot-w{background:var(--word)}.dot-p{background:var(--ppt)}.dot-h{background:#555}
+.nav-count{margin-left:auto;font-size:10px;font-family:'DM Mono',monospace;color:var(--text-dim);background:var(--surface2);padding:2px 6px;border-radius:4px}
+
+/* Progress */
+.prog-wrap{margin:auto 18px 18px;border-top:1px solid var(--border);padding-top:14px}
+.prog-row{display:flex;justify-content:space-between;font-size:11px;color:var(--text-muted);margin-bottom:6px}
+.prog-track{height:3px;background:var(--border);border-radius:2px}
+.prog-fill{height:100%;border-radius:2px;background:linear-gradient(90deg,#0078d4,#00c2ff);transition:width 0.4s}
+
+/* ── Main ── */
+.main{flex:1;overflow-y:auto}
+.page{display:none;padding:44px 50px;max-width:900px;animation:fin 0.25s ease}
+.page.active{display:block}
+@keyframes fin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── Home ── */
+.home-hero{margin-bottom:40px}
+.home-title{font-family:'Syne',sans-serif;font-size:40px;font-weight:800;letter-spacing:-1px;line-height:1.1}
+.home-sub{font-size:15px;color:var(--text-muted);margin-top:12px;line-height:1.65;max-width:520px}
+.level-cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:28px}
+.lc{
+  border-radius:var(--radius);padding:26px;cursor:pointer;
+  border:1px solid var(--border);background:var(--surface);
+  transition:transform 0.2s,border-color 0.2s;position:relative;overflow:hidden;
+}
+.lc::before{content:'';position:absolute;inset:0;opacity:0;transition:opacity 0.2s}
+.lc:hover{transform:translateY(-2px)}
+.lc:hover::before{opacity:1}
+.lc-beg::before{background:radial-gradient(circle at top left,rgba(74,222,128,0.07),transparent 60%)}
+.lc-int::before{background:radial-gradient(circle at top left,rgba(251,146,60,0.07),transparent 60%)}
+.lc-beg:hover{border-color:rgba(74,222,128,0.3)}
+.lc-int:hover{border-color:rgba(251,146,60,0.3)}
+.lc-badge{display:inline-flex;align-items:center;gap:5px;font-size:10px;font-family:'DM Mono',monospace;padding:3px 10px;border-radius:20px;margin-bottom:14px;font-weight:500}
+.badge-beg{background:rgba(74,222,128,0.1);color:var(--beg);border:1px solid rgba(74,222,128,0.2)}
+.badge-int{background:rgba(251,146,60,0.1);color:var(--int);border:1px solid rgba(251,146,60,0.2)}
+.lc-title{font-family:'Syne',sans-serif;font-size:20px;font-weight:700;margin-bottom:8px}
+.lc-desc{font-size:13px;color:var(--text-muted);line-height:1.6}
+.lc-meta{font-size:11px;font-family:'DM Mono',monospace;color:var(--text-dim);margin-top:14px}
+
+.app-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:32px}
+.ac{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius);padding:22px;cursor:pointer;
+  transition:all 0.15s;position:relative;overflow:hidden;
+}
+.ac::before{content:'';position:absolute;inset:0;opacity:0;transition:opacity 0.2s}
+.ac:hover{border-color:var(--border2);transform:translateY(-1px)}
+.ac:hover::before{opacity:1}
+.ac-o::before{background:radial-gradient(circle at top left,rgba(0,120,212,0.07),transparent)}
+.ac-e::before{background:radial-gradient(circle at top left,rgba(33,115,70,0.07),transparent)}
+.ac-w::before{background:radial-gradient(circle at top left,rgba(43,87,154,0.07),transparent)}
+.ac-p::before{background:radial-gradient(circle at top left,rgba(210,71,38,0.07),transparent)}
+.ac-icon{width:40px;height:40px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:14px}
+.ico-o{background:rgba(0,120,212,0.15)}.ico-e{background:rgba(33,115,70,0.15)}.ico-w{background:rgba(43,87,154,0.15)}.ico-p{background:rgba(210,71,38,0.15)}
+.ac-name{font-family:'Syne',sans-serif;font-size:15px;font-weight:700;margin-bottom:5px}
+.ac-desc{font-size:12.5px;color:var(--text-muted);line-height:1.55}
+.ac-cnt{font-size:10px;font-family:'DM Mono',monospace;color:var(--text-dim);margin-top:10px}
+
+/* ── Page header ── */
+.pg-header{margin-bottom:32px}
+.pg-breadcrumb{display:flex;align-items:center;gap:8px;margin-bottom:14px;font-size:12px;color:var(--text-dim)}
+.pg-breadcrumb button{background:none;border:none;cursor:pointer;color:var(--text-muted);font-size:12px;font-family:'DM Sans',sans-serif}
+.pg-breadcrumb button:hover{color:var(--text)}
+.pg-title{font-family:'Syne',sans-serif;font-size:32px;font-weight:800;letter-spacing:-0.5px}
+.pg-sub{font-size:14px;color:var(--text-muted);margin-top:9px;line-height:1.65;max-width:580px}
+.pg-level{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-family:'DM Mono',monospace;padding:3px 10px;border-radius:20px;margin-bottom:10px}
+
+/* Outlook */
+.pg-outlook .pg-title{color:#4da6ff}
+.pg-excel   .pg-title{color:#4db87e}
+.pg-word    .pg-title{color:#7ba7e0}
+.pg-ppt     .pg-title{color:#e8886b}
+
+/* ── Level tabs inside page ── */
+.level-tabs{display:flex;gap:8px;margin-bottom:24px}
+.ltab{
+  padding:7px 18px;border-radius:8px;border:1px solid var(--border);
+  background:none;font-size:13px;cursor:pointer;color:var(--text-muted);
+  font-family:'DM Sans',sans-serif;transition:all 0.15s;
+}
+.ltab:hover{border-color:var(--border2);color:var(--text)}
+.ltab.active-beg{background:rgba(74,222,128,0.1);border-color:rgba(74,222,128,0.3);color:var(--beg)}
+.ltab.active-int{background:rgba(251,146,60,0.1);border-color:rgba(251,146,60,0.3);color:var(--int)}
+
+/* ── Lessons ── */
+.lessons{display:flex;flex-direction:column;gap:10px}
+.lesson{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius);overflow:hidden;transition:border-color 0.15s;
+}
+.lesson:hover{border-color:var(--border2)}
+.lesson-hdr{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:18px 22px;cursor:pointer;gap:14px;
+}
+.lesson-left{display:flex;align-items:center;gap:12px}
+.lesson-n{font-family:'DM Mono',monospace;font-size:11px;color:var(--text-dim);min-width:22px}
+.lesson-info{}
+.lesson-title{font-size:14.5px;font-weight:500}
+.lesson-meta{font-size:12px;color:var(--text-muted);margin-top:1px}
+.lesson-right{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.lesson-lv{font-size:10px;font-family:'DM Mono',monospace;padding:2px 8px;border-radius:20px}
+.lv-beg{background:rgba(74,222,128,0.1);color:var(--beg)}
+.lv-int{background:rgba(251,146,60,0.1);color:var(--int)}
+.lesson-chevron{color:var(--text-dim);font-size:16px;transition:transform 0.2s}
+.lesson.open .lesson-chevron{transform:rotate(180deg)}
+.lesson-body{display:none;padding:0 22px 22px;border-top:1px solid var(--border)}
+.lesson.open .lesson-body{display:block}
+
+/* ── Content ── */
+.cs{margin-top:18px}
+.cs+.cs{margin-top:24px}
+.cs-label{font-size:10px;font-family:'DM Mono',monospace;letter-spacing:1.2px;color:var(--text-dim);text-transform:uppercase;margin-bottom:9px}
+.steps{display:flex;flex-direction:column;gap:7px}
+.step{display:flex;gap:12px;align-items:flex-start;font-size:13.5px;line-height:1.65;color:var(--text-muted)}
+.sn{
+  min-width:20px;height:20px;background:var(--surface2);border:1px solid var(--border);
+  border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-size:10px;font-family:'DM Mono',monospace;color:var(--text-dim);flex-shrink:0;margin-top:2px;
+}
+.step strong{color:var(--text)}
+kbd{
+  display:inline-block;background:var(--surface2);border:1px solid var(--border2);
+  border-radius:4px;padding:1px 6px;font-family:'DM Mono',monospace;font-size:11.5px;color:var(--text);
+}
+
+.tip{
+  background:rgba(0,120,212,0.06);border:1px solid rgba(0,120,212,0.18);
+  border-radius:8px;padding:13px 15px;font-size:13px;color:var(--text-muted);
+  line-height:1.6;display:flex;gap:9px;align-items:flex-start;margin-top:4px;
+}
+.tip.g{background:rgba(33,115,70,0.06);border-color:rgba(33,115,70,0.18)}
+.tip.b{background:rgba(43,87,154,0.06);border-color:rgba(43,87,154,0.18)}
+.tip.o{background:rgba(210,71,38,0.06);border-color:rgba(210,71,38,0.18)}
+.tip.y{background:rgba(251,146,60,0.06);border-color:rgba(251,146,60,0.18)}
+
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.sc{
+  background:var(--surface2);border:1px solid var(--border);border-radius:7px;
+  padding:9px 13px;display:flex;justify-content:space-between;align-items:center;font-size:12.5px;
+}
+.sc-d{color:var(--text-muted);font-size:12px}
+.sc-k{display:flex;gap:3px;align-items:center}
+
+/* Table */
+.tbl{width:100%;border-collapse:collapse;font-size:13px;margin-top:4px}
+.tbl th{background:var(--surface2);color:var(--text-muted);font-weight:500;text-align:left;padding:9px 12px;border-bottom:1px solid var(--border);font-size:11px;font-family:'DM Mono',monospace;letter-spacing:0.5px;text-transform:uppercase}
+.tbl td{padding:9px 12px;border-bottom:1px solid var(--border);color:var(--text-muted);vertical-align:top}
+.tbl tr:last-child td{border-bottom:none}
+.tbl tr:hover td{background:rgba(255,255,255,0.02)}
+
+/* Code block */
+.code{
+  background:var(--surface2);border:1px solid var(--border);border-radius:8px;
+  padding:14px 16px;font-family:'DM Mono',monospace;font-size:12.5px;
+  color:#a8c9ff;line-height:1.7;overflow-x:auto;white-space:pre;margin-top:4px;
+}
+.code .fn{color:#79d4a5}.code .op{color:#e8886b}.code .str{color:#f0c674}
+
+/* Quiz */
+.quiz{
+  background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius);
+  padding:22px;margin-top:24px;
+}
+.quiz-lbl{font-size:10px;font-family:'DM Mono',monospace;letter-spacing:1px;color:var(--text-dim);text-transform:uppercase;margin-bottom:12px}
+.quiz-q{font-size:14.5px;font-weight:500;margin-bottom:14px;line-height:1.5}
+.quiz-opts{display:flex;flex-direction:column;gap:7px}
+.qopt{
+  background:var(--surface);border:1px solid var(--border);border-radius:8px;
+  padding:11px 15px;font-size:13.5px;cursor:pointer;transition:all 0.15s;
+  text-align:left;color:var(--text-muted);font-family:'DM Sans',sans-serif;
+}
+.qopt:hover:not(:disabled){border-color:var(--border2);color:var(--text)}
+.qopt.correct{border-color:var(--excel);background:rgba(33,115,70,0.1);color:var(--text)}
+.qopt.wrong{border-color:var(--ppt);background:rgba(210,71,38,0.1);color:var(--text)}
+.qfb{margin-top:10px;font-size:13px;display:none}
+.qfb.show{display:block}
+
+/* scenario box */
+.scenario{
+  background:var(--surface2);border-left:3px solid var(--int);border-radius:0 8px 8px 0;
+  padding:14px 16px;font-size:13.5px;color:var(--text-muted);line-height:1.6;
+  margin-top:4px;font-style:italic;
+}
+.scenario strong{color:var(--text);font-style:normal}
+
+@media(max-width:720px){
+  .sidebar{width:52px}
+  .sidebar-top p,.nav-label,.nav-btn span:not(.nav-dot),.nav-count,.level-switch span,.prog-wrap{display:none}
+  .lv-btn{font-size:0;padding:8px}
+  .level-cards,.app-grid,.grid2{grid-template-columns:1fr}
+  .page{padding:24px 18px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+<!-- ── SIDEBAR ── -->
+<nav class="sidebar">
+  <div class="sidebar-top">
+    <div class="logo">Office <span>Mastery</span></div>
+    <div class="tagline">MICROSOFT 365 · LEARN AT YOUR PACE</div>
+  </div>
+
+  <div class="level-switch">
+    <button class="lv-btn active-beg" id="global-beg" onclick="setGlobalLevel('beginner')">🟢 Beginner</button>
+    <button class="lv-btn" id="global-int" onclick="setGlobalLevel('intermediate')">🟠 Intermediate</button>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-label">Start</div>
+    <button class="nav-btn active" onclick="showPage('home')">
+      <span class="nav-dot dot-h"></span><span>Overview</span>
+    </button>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-label">Applications</div>
+    <button class="nav-btn" onclick="showPage('outlook')">
+      <span class="nav-dot dot-o"></span><span>Outlook</span><span class="nav-count" id="cnt-o">6</span>
+    </button>
+    <button class="nav-btn" onclick="showPage('excel')">
+      <span class="nav-dot dot-e"></span><span>Excel</span><span class="nav-count" id="cnt-e">8</span>
+    </button>
+    <button class="nav-btn" onclick="showPage('word')">
+      <span class="nav-dot dot-w"></span><span>Word</span><span class="nav-count" id="cnt-w">6</span>
+    </button>
+    <button class="nav-btn" onclick="showPage('powerpoint')">
+      <span class="nav-dot dot-p"></span><span>PowerPoint</span><span class="nav-count" id="cnt-p">6</span>
+    </button>
+  </div>
+
+  <div class="prog-wrap">
+    <div class="prog-row"><span>Progress</span><span id="prog-pct">0%</span></div>
+    <div class="prog-track"><div class="prog-fill" id="prog-fill" style="width:0%"></div></div>
+  </div>
+</nav>
+
+<!-- ── MAIN ── -->
+<main class="main">
+
+<!-- HOME -->
+<div class="page active" id="page-home">
+  <div class="home-hero">
+    <div class="home-title">Learn Microsoft<br>365 — Your Way.</div>
+    <p class="home-sub">Two skill levels. Four apps. Hands-on lessons that go beyond the basics — from "how do I send an email" to "how do I build a pivot table and automate it."</p>
+  </div>
+
+  <div class="level-cards">
+    <div class="lc lc-beg" onclick="setGlobalLevel('beginner');showPage('outlook')">
+      <div class="lc-badge badge-beg">🟢 BEGINNER</div>
+      <div class="lc-title">Start from Zero</div>
+      <p class="lc-desc">No prior Office experience needed. Learn the interface, core features, and everyday workflows at a comfortable pace.</p>
+      <div class="lc-meta">26 LESSONS · ~60 MIN TOTAL</div>
+    </div>
+    <div class="lc lc-int" onclick="setGlobalLevel('intermediate');showPage('outlook')">
+      <div class="lc-badge badge-int">🟠 INTERMEDIATE</div>
+      <div class="lc-title">Level Up Your Skills</div>
+      <p class="lc-desc">You know the basics. Now learn formulas, automation, professional formatting, and time-saving techniques.</p>
+      <div class="lc-meta">26 LESSONS · ~75 MIN TOTAL</div>
+    </div>
+  </div>
+
+  <div style="margin-top:36px;margin-bottom:14px">
+    <div style="font-size:13px;color:var(--text-muted)">Choose an app to start:</div>
+  </div>
+  <div class="app-grid">
+    <div class="ac ac-o" onclick="showPage('outlook')">
+      <div class="ac-icon ico-o">📧</div>
+      <div class="ac-name">Outlook</div>
+      <p class="ac-desc">Email, calendar, contacts, and inbox management. From your first send to inbox-zero strategies.</p>
+      <div class="ac-cnt">6 BEG + 6 INT LESSONS</div>
+    </div>
+    <div class="ac ac-e" onclick="showPage('excel')">
+      <div class="ac-icon ico-e">📊</div>
+      <div class="ac-name">Excel</div>
+      <p class="ac-desc">Spreadsheets, formulas, charts, pivot tables, and data analysis. Most powerful app in the suite.</p>
+      <div class="ac-cnt">8 BEG + 8 INT LESSONS</div>
+    </div>
+    <div class="ac ac-w" onclick="showPage('word')">
+      <div class="ac-icon ico-w">📄</div>
+      <div class="ac-name">Word</div>
+      <p class="ac-desc">Create, format, and share documents. From simple letters to professional reports with styles and TOC.</p>
+      <div class="ac-cnt">6 BEG + 6 INT LESSONS</div>
+    </div>
+    <div class="ac ac-p" onclick="showPage('powerpoint')">
+      <div class="ac-icon ico-p">🎞️</div>
+      <div class="ac-name">PowerPoint</div>
+      <p class="ac-desc">Build slide decks from scratch. Add visuals, animations, speaker notes, and present like a pro.</p>
+      <div class="ac-cnt">6 BEG + 6 INT LESSONS</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ OUTLOOK ══ -->
+<div class="page" id="page-outlook">
+  <div class="pg-header pg-outlook">
+    <div class="pg-breadcrumb">
+      <button onclick="showPage('home')">← Home</button>
+      <span>/</span><span>Outlook</span>
+    </div>
+    <div class="pg-title">Outlook</div>
+    <p class="pg-sub">Microsoft's email and calendar hub. Learn to communicate professionally, stay organized, and find anything fast.</p>
+  </div>
+
+  <div class="level-tabs">
+    <button class="ltab active-beg" id="otab-b" onclick="setPageLevel('outlook','beginner')">🟢 Beginner</button>
+    <button class="ltab" id="otab-i" onclick="setPageLevel('outlook','intermediate')">🟠 Intermediate</button>
+  </div>
+
+  <div class="lessons" id="outlook-lessons">
+
+    <!-- BEG 1 -->
+    <div class="lesson" id="ol-b1" data-level="beginner">
+      <div class="lesson-hdr" onclick="toggleLesson('ol-b1')">
+        <div class="lesson-left">
+          <span class="lesson-n">01</span>
+          <div class="lesson-info">
+            <div class="lesson-title">The Outlook Interface</div>
+            <div class="lesson-meta">Navigation pane, reading pane, ribbon</div>
+          </div>
+        </div>
+        <div class="lesson-right"><span class="lesson-lv lv-beg">Beginner</span><span class="lesson-chevron">⌄</span></div>
+      </div>
+      <div class="lesson-body">
+        <div class="cs">
+          <div class="cs-label">What you see when Outlook opens</div>
+          <div class="steps">
+            <div class="step"><span class="sn">→</span><span><strong>Navigation Pane (left)</strong> — lists your mailboxes and folders: Inbox, Sent, Drafts, Trash, and any folders you create.</span></div>
+            <div class="step"><span class="sn">→</span><span><strong>Message List (middle)</strong> — shows all emails in the selected folder. Unread emails appear in bold.</span></div>
+            <div class="step"><span class="sn">→</span><span><strong>Reading Pane (right)</strong> — shows the full content of whichever email you've selected. Click an email to read it here.</span></div>
+            <div class="step"><span class="sn">→</span><span><strong>Ribbon (top)</strong> — the toolbar with buttons for all actions. It changes based on what you're doing (reading vs. composing).</span></div>
+          </div>
+        </div>
+        <div class="cs">
+          <div class="cs-label">Switching between Mail, Calendar, and Contacts</div>
+          <div class="steps">
+            <div class="step"><span class="sn">→</span><span>Look for icons at the bottom of the left panel: an envelope (Mail), a calendar grid (Calendar), and a person silhouette (People/Contacts).</span></div>
+            <div class="step"><span class="sn">→</span><span>Click any icon to switch. Your email stays where it is — you're just changing the view.</span></div>
+          </div>
+        </div>
+        <div class="tip">💡 <span>If your reading pane is missing, go to <strong>View tab → Reading Pane → Right</strong> to turn it on. It saves a lot of clicking.</span></div>
+      </div>
+    </div>
+
+    <!-- BEG 2 -->
+    <div class="lesson" id="ol-b2" data-level="beginner">
+      <div class="lesson-hdr" onclick="toggleLesson('ol-b2')">
+        <div class="lesson-left">
+          <span class="lesson-n">02</span>
+          <div class="lesson-info">
+            <div class="lesson-title">Sending & Replying to Email</div>
+            <div class="lesson-meta">New email, Reply, Reply All, Forward, CC, BCC</div>
+          </div>
+        </div>
+        <div class="lesson-right"><span class="lesson-lv lv-beg">Beginner</span><span class="lesson-chevron">⌄</span></div>
+      </div>
+      <div class="lesson-body">
+        <div class="cs">
+          <div class="cs-label">Composing a new email</div>
+          <div class="steps">
+            <div class="step"><span class="sn">1</span><span>Click <strong>New Email</strong> (top-left) or press <kbd>Ctrl</kbd>+<kbd>N</kbd>. A compose window opens.</span></div>
+            <div class="step"><span class="sn">2</span><span>In <strong>To:</strong> — type the recipient's email. Outlook will suggest contacts as you type. Press <kbd>Enter</kbd> or <kbd>Tab</kbd> to confirm.</span></div>
+            <div class="step"><span class="sn">3</span><span>In <strong>Subject:</strong> — write a clear, specific subject. "Question about Thursday's meeting" beats "Hi" every time.</span></div>
+            <div class="step"><span class="sn">4</span><span>Type your message. Start with a greeting, keep paragraphs short, end with a clear ask or sign-off.</span></div>
+            <div class="step"><span class="sn">5</span><span>Click <strong>Send</strong> or press <kbd>Ctrl</kbd>+<kbd>Enter</kbd>.</span></div>
+          </div>
+        </div>
+        <div class="cs">
+          <div class="cs-label">CC, BCC, Reply All — when to use what</div>
+          <table class="tbl">
+            <tr><th>Field</th><th>Who sees it</th><th>Use it when...</th></tr>
+            <tr><td><strong>To</strong></td><td>Everyone</td><td>The person needs to act or respond</td></tr>
+            <tr><td><strong>CC</strong></td><td>Everyone</td><td>You want to keep someone in the loop (no action needed)</td></tr>
+            <tr><td><strong>BCC</strong></td><td>Only that person</td><td>You want to copy someone privately (others won't see)</td></tr>
+            <tr><td><strong>Reply All</strong></td><td>Everyone on thread</td><td>Your reply is relevant to the whole group</td></tr>
+          </table>
+        </div>
+        <div class="quiz">
+          <div class="quiz-lbl">Quick Check</div>
+          <div class="quiz-q">Your manager is CC'd on an email thread with a client. You want to reply to the client only — not include your manager. What do you press?</div>
+          <div class="quiz-opts">
+            <button class="qopt" onclick="answer(this,'wrong')">Reply All</button>
+            <button class="qopt" onclick="answer(this,'correct')">Reply</button>
+            <button class="qopt" onclick="answer(this,'wrong')">Forward</button>
+          </div>
+          <div class="qfb" id="qf-ol-b2">✅ Correct! Reply sends only to the original sender, excluding anyone on CC.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BEG 3 -->
+    <div class="lesson" id="ol-b3" data-level="beginner">
+      <div class="lesson-hdr" onclick="toggleLesson('ol-b3')">
+        <div class="lesson-left">
+          <span class="lesson-n">03</span>
+          <div class="lesson-info">
+            <div class="lesson-title">Organizing Your Inbox</div>
+            <div class="lesson-meta">Folders, flags, and categories</div>
+          </div>
+        </div>
+        <div class="lesson-right"><span class="lesson-lv lv-beg">Beginner</span><span class="lesson-chevron">⌄</span></div>
+      </div>
+      <div class="lesson-body">
+        <div class="cs">
+          <div class="cs-label">Creating folders</div>
+          <div class="steps">
+            <div class="step"><span class="sn">1</span><span>In the left panel, right-click <strong>Inbox</strong> → select <strong>New Folder</strong>.</span></div>
+            <div class="step"><span class="sn">2</span><span>Name it clearly: "Work Projects," "Receipts," "Family," etc.</span></div>
+            <div class="step"><span class="sn">3</span><span>Drag emails into it, or right-click an email → <strong>Move → Other Folder</strong>.</span></div>
+          </div>
+        </div>
+        <div class="cs">
+          <div class="cs-label">Flags and categories</div>
+          <div class="steps">
+            <div class="step"><span class="sn">→</span><span><strong>Flag</strong> — click the flag icon on an email to mark it "needs action." Flagged emails appear in your task list.</span></div>
+            <div class="step"><span class="sn">→</span><span><strong>Categories</strong> — right-click an email → Categorize → choose a color. You can rename colors (e.g., Red = Urgent, Blue = Client).</span></div>
+          </div>
+        </div>
+        <div class="tip">💡 <span>Right-click the flag on an email to set a <strong>due date</strong> — it'll appear in your calendar as a task reminder.</span></div>
+      </div>
+    </div>
+
+    <!-- BEG 4 -->
+    <div class="lesson" id="ol-b4" data-level="beginner">
+      <div class="lesson-hdr" onclick="toggleLesson('ol-b4')">
+        <div class="lesson-left">
+          <span class="lesson-n">04</span>
+          <div class="lesson-info">
+            <div class="lesson-title">Searching for Emails</div>
+            <div class="lesson-meta">Basic search, filters, and search operators</div>
+          </div>
+        </div>
+        <div class="lesson-right"><span class="lesson-lv lv-beg">Beginner</span><span class="lesson-chevron">⌄</span></div>
+      </div>
+      <div class="lesson-body">
+        <div class="cs">
+          <div class="cs-label">How to search</div>
+          <div class="steps">
+            <div class="step"><span class="sn">1</span><span>Click the search bar at the top or press <kbd>Ctrl</kbd>+<kbd>E</kbd>.</span></div>
+            <div class="step"><span class="sn">2</span><span>Type any keyword, name, or phrase. Results update as you type.</span></div>
+            <div class="step"><span class="sn">3</span><span>Use the <strong>Search tab</strong> that appears to filter by: sender, date range, folder, or whether it has attachments.</span></div>
+          </div>
+        </div>
+        <div class="cs">
+          <div class="cs-label">Search operators (type these in the search bar)</div>
+          <div class="grid2">
+            <div class="sc"><span class="sc-d">Find by sender</span><span><kbd>from:name</kbd></span></div>
+            <div class="sc"><span class="sc-d">Search subject only</span><span><kbd>subject:word</kbd></span></div>
+            <div class="sc"><span class="sc-d">Has an attachment</span><span><kbd>hasattachment:yes</kbd></span></div>
+            <div class="sc"><span class="sc-d">From last week</span><span><kbd>received:last week</kbd></span></div>
+            <div class="sc"><span class="sc-d">Sent to someone</span><span><kbd>to:email</kbd></span></div>
+            <div class="sc"><span class="sc-d">Unread only</span><span><kbd>read:no</kbd></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BEG 5 -->
+    <div class="lesson" id="ol-b5" data-level="beginner">
+      <div class="lesson-hdr" onclick="toggleLesson('ol-b5')">
+        <div class="lesson-left">
+          <span class="lesson-n">05</span>
+          <div class="lesson-info">
+            <div class="lesson-title">Attachments</div>
+            <div class="lesson-meta">Sending, receiving, and previewing files</div>
+          </div>
+        </div>
+        <div class="lesson-right"><span class="lesson-lv lv-beg">Beginner</span><span class="lesson-chevron">⌄</span></div>
+      </div>
+      <div class="lesson-body">
+        <div class="cs">
+          <div class="cs-label">Sending a file</div>
+          <div class="steps">
+            <div class="step"><span class="sn">1</span><span>While composing, click the <strong>paperclip icon</strong> (Attach File) or drag a file directly into the compose window.</span></div>
+            <div class="step"><span class="sn">2</span><span>Browse to your file and click Insert. The attachment appears above the message body.</span></div>
+            <div class="step"><span class="sn">3</span><span>To remove it before sending, hover over the attachment and click the X.</span></div>
+          </div>
+        </div>
+        <div class="cs">
+          <div class="cs-label">Opening a received attachment</div>
+          <div class="steps">
+            <div class="step"><span class="sn">→</span><span>Attachments appear below the subject line. Click to <strong>preview</strong> it in Outlook, or right-click → <strong>Save As</strong> to download it.</span></div>
+            <div class="step"><span class="sn">→</span><span>Never open attachments from senders you don't recognize — they can contain malware.</span></div>
+          </div>
+        </div>
+        <div class="tip">💡 <span>Most email servers have a file size limit (~25 MB). For larger files, attach a <strong>OneDrive link</strong> instead — click Attach → Browse cloud locations.</span></div>
+      </div>
+    </div>
+
+    <!-- BEG 6 -->
+    <div class="lesson" id="ol-b6" data-level="beginner">
+      <div class="lesson-hdr" onclick="toggleLesson('ol-b6')">
+        <div class="lesson-left">
+          <span class="lesson-n">06</span>
+          <div class="lesson-info">
+            <div class="lesson-title">Calendar Basics</div>
+            <div class="lesson-meta">Creating events and setting reminders</div>
+          </div>
+        </div>
+        <div class="lesson-right"><span class="lesson-lv lv-beg">Beginner</span><span class="lesson-chevron">⌄</span></div>
+      </div>
+      <div class="lesson-body">
+        <div class="cs">
+          <div class="steps">
+            <div class="step"><span class="sn">1</span><span>Click the Calendar icon (bottom-left) to switch to Calendar view.</span></div>
+            <div class="step"><span class="sn">2</span><span>Double-click any time slot to create a new event. A form opens.</span></div>
+            <div class="step"><span class="sn">3</span><span>Fill in: Title, Start/End time, Location, and any notes in the body.</span></div>
+            <div class="step"><span class="sn">4</span><span>Set a <strong>Reminder</strong> (dropdown near the top) — 15 minutes before is standard.</span></div>
+            <div class="step"><span class="sn">5</span><span>Click <strong>Save & Close</strong>. The event appears on your calendar.</span></div>
+            <div class="step"><span class="sn">6</span><span>To invite others: add their email in the <strong>To</strong> field before saving. They'll get an invite email.</span></div>
+          </div>
+        </div>
+        <div class="tip">💡 <span>Use <strong>Day / Week / Month / Schedule</strong> buttons (top-right of calendar) to switch views. Schedule view is great for seeing what's coming up in a list format.</span></div>
+      </div>
+    </div>
+
+    <!-- INT 1 -->
+    <div class="lesson" id="ol-i1" data-level="intermediate" style="display:none">
+      <div class="lesson-hdr" onclick="toggleLesson('ol-i1')">
+        <div class="lesson-left">
+          <span class="lesson-n">01</span>
+          <div class="lesson-info">
+            <div class="lesson-title">Rules & Automation</div>
+            <div class="lesson-meta">Auto-sort incoming mail without lifting a finger</div>
+          </div>
+        </div>
+        <div class="lesson-right"><span class="lesson-lv lv-int">Intermediate</span><span class="lesson-chevron">⌄</span></div>
+      </div>
+      <div class="lesson-body">
+        <div class="scenario"><strong>Scenario:</strong> You get 50 emails a day from project management tools, newsletters, and your team. You want them sorted automatically so your main inbox stays clean.</div>
+        <div class="cs">
+          <div class="cs-label">Creating a Rule</div>
+          <div class="steps">
+            <div class="step"><span class="sn">1</span><span>Go to <strong>Home tab → Rules → Manage Rules & Alerts</strong>.</span></div>
+            <div class="step"><span class="sn">2</span><span>Click <strong>New Rule</strong>. Choose "Apply rule on messages I receive."</span></div>
+            <div class="step"><span class="sn">3</span><span>Set a <strong>condition</strong>: e.g., "from people or public group" → type the sender's email.</span></div>
+            <div class="step"><span class="sn">4</span><span>Set an <strong>action</strong>: e.g., "move it to the specified folder" → choose or create your folder.</span></div>
+            <div class="step"><span class="sn">5</span><span>Click Finish. Run it on existing messages if you want to sort what's already there.</span></div>
+          </div>
+        </div>
+        <div class="tip y">💡 <span>Right-click any email → <strong>Rules → Create Rule</strong> for a fast shortcut that pre-fills the sender and subject for you.</span></div>
+      </div>
+    </div>
+
+    <!-- INT 2 -->
+    <div class="lesson" id="ol-i2" data-level="intermediate" style="display:none">
+      <div class="lesson-hdr" onclick="toggleLesson('ol-i2')">
+        <div class="lesson-left">
+          <span class="lesson-n">02</span>
+          <div class="lesson-info">
+            <div class="lesson-title">Quick Steps & Templates</div>
+            <div class="lesson-meta">Automate multi-step tasks with one click</div>
+          </div>
+        </div>
+        <div class="lesson-right"><span class="lesson-lv lv-int">Intermediate</span><span class="lesson-chevron">⌄</span></div>
+      </div>
+      <div class="lesson-body">
+        <div class="cs">
+          <div class="cs-label">Quick Steps</div>
+          <div class="steps">
+            <div class="step"><span class="sn">→</span><span><strong>Quick Steps</strong> (Home tab, center) let you bundle actions — like "Mark as read + Move to folder" — into a single button click.</span></div>
+            <div class="step"><span class="sn">1</span><span>Click the small arrow in the Quick Steps box → <strong>New Quick Step → Custom</strong>.</span></div>
+            <div class="step"><span class="sn">2</span><span>Add actions: mark read, flag, move, forward — stack as many as needed.</span></div>
+            <div class="step"><span class="sn">3</span><span>Assign a keyboard shortcut for lightning-fast use.</span></div>
+          </div>
+        </div>
+        <div class="cs">
+          <div class="cs-label">Email Templates (My Templates)</div>
+          <div class="steps">
+            <div class="step"><span class="sn">→</span><span>While composing, go to <strong>Insert → My Templates</strong> (or View Templates). Save your boilerplate text as a reusable block.</span></div>
+            <div class="step"><span class="sn">→</span><span>Great for: meeting agendas, standard follow-up messages, or FAQ replies.</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- INT 3 -->
+    <div class="lesson" id="ol-i3" data-level="intermediate" style="display:none">
+      <div class="lesson-hdr" onclick="toggleLesson('ol-i3')">
+        <div class="lesson-left">
+          <span class="lesson-n">03</span>
+          <div class="lesson-info">
+            <div class="lesson-title">Out of Office & Signatures</div>
+            <div class="lesson-meta">Auto-reply and professional email footers</div>
+          </div>
+        </div>
+        <div class="lesson-right"><span class="lesson-lv lv-int">Intermediate</span><span class="lesson-chevron">⌄</span></div>
+      </div>
+      <div class="lesson-body">
+        <div class="cs">
+          <div class="cs-label">Setting up an Out of Office auto-reply</div>
+          <div class="steps">
+            <div class="step"><span class="sn">1</span><span>Go to <strong>File → Automatic Replies (Out of Office)</strong>.</span></div>
+            <div class="step"><span class="sn">2</span><span>Choose a date range. Write separate messages for internal (colleagues) and external (everyone else).</span></div>
+            <div class="step"><span class="sn">3</span><span>Click OK. Outlook sends automatic replies while you're away.</span></div>
+          </div>
+        </div>
+        <div class="cs">
+          <div class="cs-label">Creating an email signature</div>
+          <div class="steps">
+            <div class="step"><span class="sn">1</span><span>Go to <strong>File → Options → Mail → Signatures</strong>.</span></div>
+            <div class="step"><span class="sn">2</span><span>Click New, name it, and type your signature (name, title, phone, etc.).</span></div>
+            <div class="step"><span class="sn">3</span><span>Set it to auto-insert on new messages and/or replies. You can have multiple signatures.</span></div>
+          </div>
+        </div>
+        <div class="tip y">💡 <span>Keep signatures concise — name, title, direct phone, and company. Long signatures with 10 social icons look unprofessional.</span></div>
+      </div>
+    </div>
+
+    <!-- INT 4 -->
+    <div class="lesson" id="ol-i4" data-level="intermediate" style="display:none">
+      <div class="lesson-hdr" onclick="toggleLesson('ol-i4')">
+        <div class="lesson-left">
+          <span class="lesson-n">04</span>
+          <div class="lesson-info">
+            <div class="lesson-title">Advanced Calendar: Meetings & Scheduling</div>
+            <div class="lesson-meta">Check availability, delegate, recurring events</div>
+          </div>
+        </div>
+        <div class="lesson-right"><span class="lesson-lv lv-int">Intermediate</span><span class="lesson-chevron">⌄</span></div>
+      </div>
+      <div class="lesson-body">
+        <div class="cs">
+          <div class="steps">
+            <div class="step"><span class="sn">→</span><span><strong>Scheduling Assistant</strong> — when creating a meeting, switch to the Scheduling Assistant tab to see all invitees' calendars side by side. Green = free, blue = busy.</span></div>
+            <div class="step"><span class="sn">→</span><span><strong>Recurring meetings</strong> — in the event form, click <strong>Recurrence</strong> to set daily/weekly/monthly patterns. Edit one occurrence or the whole series.</span></div>
+            <div class="step"><span class="sn">→</span><span><strong>Delegate access</strong> — File → Account Settings → Delegate Access. Let an assistant manage your calendar and email on your behalf.</span></div>
+            <div class="step"><span class="sn">→</span><span><strong>Rooms & resources</strong> — in the Location field, use <strong>Room Finder</strong> to check and book meeting rooms directly from Outlook.</span></div>
+          </div>
+        </div>
+        <div class="quiz">
+          <div class="quiz-lbl">Quick Check</div>
+          <div class="quiz-q">You're scheduling a meeting with 4 people. How do you check if everyone is free at 2pm Tuesday without emailing them all first?</div>
+          <div class="quiz-opts">
+            <button class="qopt" onclick="answer(this,'wrong')">Send them a group email to ask</button>
+            <button class="qopt" onclick="answer(this,'correct')">Use the Scheduling Assistant tab in the meeting invite</button>
+            <button class="qopt" onclick="answer(this,'wrong')">Check each person's calendar individually</button>
+          </div>
+          <div class="qfb" id="qf-ol-i4">✅ Correct! Scheduling Assistant shows everyone's availability on one screen.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- INT 5 -->
+    <div class="lesson" id="ol-i5" data-level="intermediate" style="display:none">
+      <div class="lesson-hdr" onclick="toggleLesson('ol-i5')">
+        <div class="lesson-left">
+          <span class="lesson-n">05</span>
+          <div class="lesson-info">
+            <div class="lesson-title">Focused Inbox & Email Management Systems</div>
+            <div class="lesson-meta">Inbox zero strategy and Focused Inbox</div>
+          </div>
+        </div>
+        <div class="lesson-right"><span class="lesson-lv lv-int">Intermediate</span><span class="lesson-chevron">⌄</span></div>
+      </div>
+      <div class="lesson-body">
+        <div class="cs">
+          <div class="cs-label">Focused Inbox</div>
+          <div class="steps">
+            <div class="step"><span class="sn">→</span><span>Outlook's <strong>Focused Inbox</strong> splits your inbox into "Focused" (important) and "Other" (low priority). Enable it under <strong>View → Focused Inbox</strong>.</span></div>
+            <div class="step"><span class="sn">→</span><span>Right-click any email → "Always move to Focused" or "Always move to Other" to train it.</span></div>
+          </div>
+        </div>
+        <div class="cs">
+          <div class="cs-label">A practical inbox system (4 Ds)</div>
+          <table class="tbl">
+            <tr><th>Action</th><th>When to use it</th></tr>
+            <tr><td><strong>Delete</strong></td><td>You don't need it. No reference value.</td></tr>
+            <tr><td><strong>Do</strong></td><td>Takes under 2 minutes — handle it now.</td></tr>
+            <tr><td><strong>Delegate</strong></td><td>Someone else should handle it — forward with context.</td></tr>
+            <tr><td><strong>Defer</strong></td><td>Needs your time later — flag it with a due date.</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- INT 6 -->
+    <div class="lesson" id="ol-i6" data-level="intermediate" style="display:none">
+      <div class="lesson-hdr" onclick="toggleLesson('ol-i6')">
+        <div class="lesson-left">
+          <span class="lesson-n">06</span>
+          <div class="lesson-info">
+            <div class="lesson-title">Contacts & Distribution Lists</div>
+            <div class="lesson-meta">Save contacts and email groups in bulk</div>
+          </div>
+        </div>
+        <div class="lesson-right"><span class="lesson-lv lv-int">Intermediate</span><span class="lesson-chevron">⌄</span></div>
+      </div>
+      <div class="lesson-body">
+        <div class="cs">
+          <div class="steps">
+            <div class="step"><span class="sn">1</span><span>Go to <strong>People</strong> (bottom-left). Click <strong>New Contact</strong> to add someone manually, or right-click a sender's name in an email → Add to Contacts.</span></div>
+            <div class="step"><span class="sn">2</span><span>To create a group: click <strong>New Contact Group</strong>. Name it (e.g., "Marketing Team") and add members by email.</span></div>
+            <div class="step"><span class="sn">3</span><span>When composing, type the group name in the To field — Outlook fills in all members automatically.</span></div>
+          </div>
+        </div>
+        <div class="tip y">💡 <span>Contact Groups live in <em>your</em> Outlook only. If your organization uses shared groups, your IT admin creates those as Distribution Lists in Exchange.</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ EXCEL ══ -->
+<div class="page" id="page-excel">
+  <div class="pg-header pg-excel">
+    <div class="pg-breadcrumb">
+      <button onclick="showPage('home')">← Home</button>
+      <span>/</span><span>Excel</span>
+    </div>
+    <div class="pg-title">Excel</div>
+    <p class="pg-sub">The most powerful app in the Microsoft suite. From your first cell to pivot tables and data analysis.</p>
+  </div>
+
+  <div class="level-tabs">
+    <button class="ltab active-beg" id="etab-b" onclick="setPageLevel('excel','beginner')">🟢 Beginner</button>
+    <button class="ltab" id="etab-i" onclick="setPageLevel('excel','intermediate')">🟠 Intermediate</button>
+  </div>
+
+  <div class="lessons" id="excel-lessons">
+
+    <!-- BEG 1 -->
+    <div class="lesson" id="ex-b1" data-level="beginner">
+      <div class="lesson-hdr" onclick="toggleLesson('ex-b1')">
+        <div class="lesson-left"><span class="lesson-n">01</span><div class="lesson-info"><div class="lesson-title">The Excel Interface</div><div class="lesson-meta">Cells, rows, columns, ribbons, sheets</div></div></div>
+        <div class="lesson-right"><span class="lesson-lv lv-beg">Beginner</span><span class="lesson-chevron">⌄</span></div>
+      </div>
+      <div class="lesson-body">
+        <div class="cs">
+          <div class="steps">
+            <div class="step"><span class="sn">→</span><span>A spreadsheet is a grid of <strong>cells</strong>. Each cell has an address: column letter + row number. Cell <kbd>B3</kbd> = column B, row 3.</span></div>
+            <div class="step"><span class="sn">→</span><span><strong>Columns</strong> (A–Z, then AA, AB…) run top-to-bottom. <strong>Rows</strong> (1, 2, 3…) run left-to-right.</span></div>
+            <div class="step"><span class="sn">→</span><span>The <strong>Name Box</strong> (top-left) shows your current cell. Type a cell address there and press Enter to jump to it.</span></div>
+            <div class="step"><span class="sn">→</span><span>The <strong>Formula Bar</strong> (to the right of the Name Box) shows the actual content or formula in the selected cell.</span></div>
+            <div class="step"><span class="sn">→</span><span><strong>Sheets</strong> — each workbook can have multiple sheets. See the tabs at the bottom. Right-click a tab to rename or add a new one.</span></div>
+          </div>
+        </div>
+        <div class="cs">
+          <div class="cs-label">Essential navigation shortcuts</div>
+          <div class="grid2">
+            <div class="sc"><span class="sc-d">Jump to A1</span><span><kbd>Ctrl</kbd>+<kbd>Home</kbd></span></div>
+            <div class="sc"><span class="sc-d">Jump to last cell</span><span><kbd>Ctrl</kbd>+<kbd>End</kbd></span></div>
+            <div class="sc"><span class="sc-d">Move between sheets</span><span><kbd>Ctrl</kbd>+<kbd>PgDn/Up</kbd></span></div>
+            <div class="sc"><span class="sc-d">Select entire column</span><span><kbd>Ctrl</kbd>+<kbd>Space</kbd></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BEG 2 -->
+    <div class="lesson" id="ex-b2" data-level="beginner">
+      <div class="lesson-hdr" onclick="toggleLesson('ex-b2')">
+        <div class="lesson-left"><span class="lesson-n">02</span><div class="lesson-info"><div class="lesson-title">Entering & Editing Data</div><div class="lesson-meta">Text, numbers, dates, and auto-fill</div></div></div>
+        <div class="lesson-right"><span class="lesson-lv lv-beg">Beginner</span><span class="lesson-chevron">⌄</span></div>
+      </div>
+      <div class="lesson-body">
+        <div class="cs">
+          <div class="steps">
+            <div class="step"><span class="sn">1</span><span>Click a cell and type. Press <kbd>Enter</kbd> to move down, <kbd>Tab</kbd> to move right, <kbd>Esc</kbd> to cancel.</span></div>
+            <div class="step"><span class="sn">2</span><span>To edit existing content: double-click the cell or press <kbd>F2</kbd>. The cursor appears inside the cell.</span></div>
+            <div class="step"><span class="sn">3</span><span>To delete contents: select cells and press <kbd>Delete</kbd>. To delete the cell itself: right-click → Delete.</span></div>
+            <div class="step"><span class="sn">4</span><span><strong>Auto-fill</strong>: type January in a cell, grab the small green square (fill handle) at the bottom-right corner, and drag down — Excel fills February, March, etc. automatically.</span></div>
+          </div>
+        </div>
+        <div class="tip g">💡 <span>Excel auto-detects data types. If a number isn't calculating, it might be stored as text. Check the cell alignment — text aligns left, numbers align right.</span></div>
+      </div>
+    </div>
+
+    <!-- BEG 3 -->
+    <div class="lesson" id="ex-b3" data-level="beginner">
+      <div class="lesson-hdr" onclick="toggleLesson('ex-b3')">
+        <div class="lesson-left"><span class="lesson-n">03</span><div class="lesson-info"><div class="lesson-title">Basic Formulas</div><div class="lesson-meta">SUM, AVERAGE, COUNT, MAX, MIN</div></div></div>
+        <div class="lesson-right"><span class="lesson-lv lv-beg">Beginner</span><span class="lesson-chevron">⌄</span></div>
+      </div>
+      <div class="lesson-body">
+        <div class="cs">
+          <div class="cs-label">The rules of formulas</div>
+          <div class="steps">
+            <div class="step"><span class="sn">→</span><span>Every formula starts with <kbd>=</kbd>. Without it, Excel treats it as text.</span></div>
+            <div class="step"><span class="sn">→</span><span>You can do math: <kbd>=5*3</kbd> → 15. Or reference cells: <kbd>=A1*B1</kbd> multiplies those cells.</span></div>
+            <div class="step"><span class="sn">→</span><span>A <strong>range</strong> is a group of cells: <kbd>A1:A10</kbd> means A1 through A10.</span></div>
+          </div>
+        </div>
+        <div class="cs">
+          <div class="cs-label">Essential functions</div>
+          <table class="tbl">
+            <tr><th>Formula</th><th>What it does</th><th>Example</th></tr>
+            <tr><td><kbd>=SUM()</kbd></td><td>Adds all values in a range</td><td><kbd>=SUM(B2:B10)</kbd></td></tr>
+            <tr><td><kbd>=AVERAGE()</kbd></td><td>Calculates the mean</td><td><kbd>=AVERAGE(B2:B10)</kbd></td></tr>
+            <tr><td><kbd>=COUNT()</kbd></td><td>Counts cells with numbers</td><td><kbd>=COUNT(B2:B10)</kbd></td></tr>
+            <tr><td><kbd>=MAX()</kbd></td><td>Finds the highest number</td><td><kbd>=MAX(B2:B10)</kbd></td></tr>
+            <tr><td><kbd>=MIN()</kbd></td><td>Finds the lowest number</td><td><kbd>=MIN(B2:B10)</kbd></td></tr>
+          </table>
+        </div>
+        <div class="quiz">
+          <div class="quiz-lbl">Quick Check</div>
+          <div class="quiz-q">You have sales figures in cells C2 through C15. What formula adds them all up?</div>
+          <div class="quiz-opts">
+            <button class="qopt" onclick="answer(this,'wrong')">=ADD(C2:C15)</button>
+            <button class="qopt" onclick="answer(this,'correct')">=SUM(C2:C15)</button>
+            <button class="qopt" onclick="answer(this,'wrong')">=TOTAL(C2,C15)</button>
+          </div>
+          <div class="qfb" id="qf-ex-b3">✅ Correct! =SUM(C2:C15) adds every value in that range.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BEG 4 -->
+    <div class="lesson" id="ex-b4" data-level="beginner">
+      <div class="lesson-hdr" onclick="toggleLesson('ex-b4')">
+        <div class="lesson-left"><span class="lesson-n">04</span><div class="lesson-info"><div class="lesson-title">Formatting Cells</div><div class="lesson-meta">Fonts, colors, borders, number formats</div></div></div>
+        <div class="lesson-right"><span class="lesson-lv lv-beg">Beginner</span><span class="lesson-chevron">⌄</span></div>
+      </div>
+      <div class="lesson-body">
+        <div class="cs">
+          <div class="steps">
+            <div class="step"><span class="sn">→</span><span>Select the cell(s) first, then use the <strong>Home tab</strong> for font, size, bold, italic, text color, fill color, and alignment.</span></div>
+            <div class="step"><span class="sn">→</span><span><strong>Number formats</strong>: right-click → Format Cells → Number tab. Choose Currency ($), Percentage (%), Date, or custom formats.</span></div>
+            <div class="step"><span class="sn">→</span><span><strong>Column width</strong>: drag the line between column headers, or double-click it to auto-fit to content.</span></div>
+            <div class="step"><span class="sn">→</span><span><strong>Merge cells</strong>: select multiple cells → Home → Merge & Center. Good for title rows.</span></div>
+          </div>
+        </div>
+        <div class="tip g">💡 <span>Use <strong>Format Painter</strong> (paintbrush icon, Home tab) to copy formatting from one cell to another without reapplying everything manually.</span></div>
+      </div>
+    </div>
+
+    <!-- BEG 5 -->
+    <div class="lesson" id="ex-b5" data-level="beginner">
+      <div class="lesson-hdr" onclick="toggleLesson('ex-b5')">
+        <div class="lesson-left"><span class="lesson-n">05</span><div class="lesson-info"><div class="lesson-title">Sorting & Filtering</div><div class="lesson-meta">Organize and find data quickly</div></div></div>
+        <div class="lesson-right"><span class="lesson-lv lv-beg">Beginner</span><span class="lesson-chevron">⌄</span></div>
+      </div>
+      <div class="lesson-body">
+        <div class="cs">
+          <div class="cs-label">Sorting data</div>
+          <div class="steps">
+            <div class="step"><span class="sn">1</span><span>Click any cell in the column you want to sort by.</span></div>
+            <div class="step"><span class="sn">2</span><span>Go to <strong>Data tab → Sort A to Z</strong> (ascending) or <strong>Sort Z to A</strong> (descending).</span></div>
+            <div class="step"><span class="sn">3</span><span>For multi-column sorting (e.g., sort by Last Name then by First Name): Data → Sort → Add Levels.</span></div>
+          </div>
+        </div>
+        <div class="cs">
+          <div class="cs-label">Filtering data</div>
+          <div class="steps">
+            <div class="step"><span class="sn">1</span><span>Click any cell in your data → <strong>Data → Filter</strong>. Dropdown arrows appear in your header row.</span></div>
+            <div class="step"><span class="sn">2</span><span>Click a dropdown arrow to filter by specific values, or use "Number Filters" / "Text Filters" for custom rules.</span></div>
+            <div class="step"><span class="sn">3</span><span>Click the arrow again → Clear Filter to show all rows again.</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BEG 6 -->
+    <div class="lesson" id="ex-b6" data-level="beginner">
+      <div class="lesson-hdr" onclick="toggleLesson('ex-b6')">
+        <div class="lesson-left"><span class="lesson-n">06</span><div class="lesson-info"><div class="lesson-title">Creating Charts</div><div class="lesson-meta">Turn data into visuals instantly</div></div></div>
+        <div class="lesson-right"><span class="lesson-lv lv-beg">Beginner</span><span class="lesson-chevron">⌄</span></div>
+      </div>
+      <div class="lesson-body">
+        <div class="cs">
+          <div class="steps">
+            <div class="step"><span class="sn">1</span><span>Select your data (including headers).</span></div>
+            <div class="step"><span class="sn">2</span><span>Go to <strong>Insert → Recommended Charts</strong> to let Excel suggest the best type, or pick from Bar, Line, Pie, etc.</span></div>
+            <div class="step"><span class="sn">3</span><span>Click the chart to select it. Use the <strong>Chart Design</strong> and <strong>Format</strong> tabs to customize colors and labels.</span></div>
+            <div class="step"><span class="sn">4</span><span>Double-click any chart element (title, axis, bar) to edit it directly.</span></div>
+          </div>
+        </div>
+        <div class="cs">
+          <div class="cs-label">Which chart type to use?</div>
+          <table class="tbl">
+            <tr><th>Chart</th><th>Best for</th></tr>
+            <tr><td>Bar / Column</td><td>Comparing categories (sales by region, etc.)</td></tr>
+            <tr><td>Line</td><td>Showing trends over time</td></tr>
+            <tr><td>Pie / Donut</td><td>Parts of a whole (use sparingly, max 5 slices)</td></tr>
+            <tr><td>Scatter</td><td>Showing relationships between two variables</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- BEG 7 -->
+    <div class="lesson" id="ex-b7" data-level="beginner">
+      <div class="lesson-hdr" onclick="toggleLesson('ex-b7')">
+        <div class="lesson-left"><span class="lesson-n">07</span><div class="lesson-info"><div class="lesson-title">Printing & Saving</div><div class="lesson-meta">Print areas, page setup, file formats</div></div></div>
+        <div class="lesson-right"><span class="lesson-lv lv-beg">Beginner</span><span class="lesson-chevron">⌄</span></div>
+      </div>
+      <div class="lesson-body">
+        <div class="cs">
+          <div class="steps">
+            <div class="step"><span class="sn">→</span><span>Before printing, use <kbd>Ctrl</kbd>+<kbd>P</kbd> to preview. Look for the dotted blue border that shows the print area.</span></div>
+            <div class="step"><span class="sn">→</span><span><strong>Page Layout tab</strong>: adjust margins, orientation (portrait/landscape), and scaling ("Fit Sheet on One Page").</span></div>
+            <div class="step"><span class="sn">→</span><span>Set a <strong>Print Area</strong>: select the cells you want → Page Layout → Print Area → Set Print Area.</span></div>
+            <div class="step"><span class="sn">→</span><span>Save as Excel: <kbd>Ctrl</kbd>+<kbd>S</kbd>. Save as PDF: File → Export → Create PDF/XPS.</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BEG 8 -->
+    <div class="lesson" id="ex-b8" data-level="beginner">
+      <div class="lesson-hdr" onclick="toggleLesson('ex-b8')">
+        <div class="lesson-left"><span class="lesson-n">08</span><div class="lesson-info"><div class="lesson-title">Tables (Format as Table)</div><div class="lesson-meta">Structured data that grows automatically</div></div></div>
+        <div class="lesson-right"><span class="lesson-lv lv-beg">Beginner</span><span class="lesson-chevron">⌄</span></div>
+      </div>
+      <div class="lesson-body">
+        <div class="cs">
+          <div class="steps">
+            <div class="step"><span class="sn">1</span><span>Click anywhere in your data → <strong>Home → Format as Table</strong> → pick a style. Excel detects the range and adds headers.</span></div>
+            <div class="step"><span class="sn">2</span><span>Tables auto-expand when you add rows below or columns to the right — no need to redo formulas.</span></div>
+            <div class="step"><span class="sn">3</span><span>Filter dropdowns are added to headers automatically.</span></div>
+            <div class="step"><span class="sn">4</span><span>A <strong>Total Row</strong> can be toggled on from the Table Design tab — it adds a SUM/AVERAGE at the bottom instantly.</span></div>
+          </div>
+        </div>
+        <div class="tip g">💡 <span>Always convert raw data to a Table before building pivot tables or charts. It makes everything downstream update automatically.</span></div>
+      </div>
+    </div>
+
+    <!-- INT 1 -->
+    <div class="lesson" id="ex-i1" data-level="intermediate" style="display:none">
+      <div class="lesson-hdr" onclick="toggleLesson('ex-i1')">
+        <div class="lesson-left"><span class="lesson-n">01</span><div class="lesson-info"><div class="lesson-title">IF, COUNTIF, SUMIF</div><div class="lesson-meta">Conditional logic in formulas</div></div></div>
+        <div class="lesson-right"><span class="lesson-lv lv-int">Intermediate</span><span class="lesson-chevron">⌄</span></div>
+      </div>
+      <div class="lesson-body">
+        <div class="cs">
+          <div class="cs-label">=IF() — Do one thing or another based on a condition</div>
+          <div class="code"><span class="fn">=IF(</span>condition, value_if_true, value_if_false<span class="fn">)</span>
+
+<span class="op">Example:</span>
+<span class="fn">=IF(</span>B2&gt;100, <span class="str">"Over Budget"</span>, <span class="str">"OK"</span><span class="fn">)</span>
+<span class="op">→</span> Shows "Over Budget" if B2 is more than 100, otherwise "OK"</div>
+        </div>
+        <div class="cs">
+          <div class="cs-label">=COUNTIF() and =SUMIF()</div>
+          <div class="code"><span class="op">Count cells that meet a condition:</span>
+<span class="fn">=COUNTIF(</span>A2:A20, <span class="str">"Portland"</span><span class="fn">)</span>
+<span class="op">→</span> Counts how many cells in A2:A20 say "Portland"
+
+<span class="op">Add up values where another column meets a condition:</span>
+<span class="fn">=SUMIF(</span>A2:A20, <span class="str">"Portland"</span>, B2:B20<span class="fn">)</span>
+<span class="op">→</span> Adds values in B only where A says "Portland"</div>
+        </div>
+        <div class="quiz">
+          <div class="quiz-lbl">Quick Check</div>
+          <div class="quiz-q">You want a cell to show "Pass" if a score in B2 is 70 or higher, and "Fail" if not. Which formula is correct?</div>
+          <div class="quiz-opts">
+            <button class="qopt" onclick="answer(this,'wrong')">=IF(B2&lt;70,"Pass","Fail")</button>
+            <button class="qopt" onclick="answer(this,'correct')">=IF(B2>=70,"Pass","Fail")</button>
+            <button class="qopt" onclick="answer(this,'wrong')">=COUNTIF(B2,70,"Pass")</button>
+          </div>
+          <div class="qfb" id="qf-ex-i1">✅ Correct! >= means "greater than or equal to." The condition comes first, then true result, then false.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- INT 2 -->
+    <div class="lesson" id="ex-i2" data-level="intermediate" style="display:none">
+      <div class="lesson-hdr" onclick="toggleLesson('ex-i2')">
+        <div class="lesson-left"><span class="lesson-n">02</span><div class="lesson-info"><div class="lesson-title">VLOOKUP & XLOOKUP</div><div class="lesson-meta">Pull data from another table automatically</div></div></div>
+        <div class="lesson-right"><span class="lesson-lv lv-int">Intermediate</span><span class="lesson-chevron">⌄</span></div>
+      </div>
+      <div class="lesson-body">
+        <div class="scenario"><strong>Scenario:</strong> You have a product ID in column A and a separate price list on Sheet2. You want Excel to automatically find the price for each product ID — without copying and pasting.</div>
+        <div class="cs">
+          <div class="cs-label">XLOOKUP (modern, recommended)</div>
+          <div class="code"><span class="fn">=XLOOKUP(</span>lookup_value, lookup_array, return_array<span class="fn">)</span>
+
+<span class="op">Example:</span>
+<span class="fn">=XLOOKUP(</span>A2, Sheet2!A:A, Sheet2!B:B<span class="fn">)</span>
+<span class="op">→</span> Finds the value in A2 inside Sheet2 column A,
+  then returns the matching value from Sheet2 column B</div>
+        </div>
+        <div class="cs">
+          <div class="cs-label">VLOOKUP (older but still common)</div>
+          <div class="code"><span class="fn">=VLOOKUP(</span>lookup_value, table_range, column_number, FALSE<span class="fn">)</span>
+
+<span class="op">Example:</span>
+<span class="fn">=VLOOKUP(</span>A2, Sheet2!A:C, 2, FALSE<span class="fn">)</span>
+<span class="op">→</span> Finds A2 in column 1 of the range, returns column 2
+  FALSE = exact match (always use FALSE)</div>
+        </div>
+        <div class="tip g">💡 <span>Use XLOOKUP when possible — it can search left or right, handles errors better, and doesn't break when you insert columns.</span></div>
+      </div>
+    </div>
+
+    <!-- INT 3 -->
+    <div class="lesson" id="ex-i3" data-level="intermediate" style="display:none">
+      <div class="lesson-hdr" onclick="toggleLesson('ex-i3')">
+        <div class="lesson-left"><span class="lesson-n">03</span><div class="lesson-info"><div class="lesson-title">Pivot Tables</div><div class="lesson-meta">Summarize thousands of rows in seconds</div></div></div>
+        <div class="lesson-right"><span class="lesson-lv lv-int">Intermediate</span><span class="lesson-chevron">⌄</span></div>
+      </div>
+      <div class="lesson-body">
+        <div class="cs">
+          <div class="steps">
+            <div class="step"><span class="sn">1</span><span>Click anywhere inside your formatted Table or data range.</span></div>
+            <div class="step"><span class="sn">2</span><span>Go to <strong>Insert → PivotTable</strong>. Choose to put it in a new sheet. Click OK.</span></div>
+            <div class="step"><span class="sn">3</span><span>The <strong>PivotTable Fields</strong> panel appears on the right. Drag fields into these 4 areas:</span></div>
+            <div class="step"><span class="sn">→</span><span><strong>Rows</strong>: what you want to group by (e.g., Region, Category)</span></div>
+            <div class="step"><span class="sn">→</span><span><strong>Values</strong>: what you want to calculate (e.g., Sum of Sales)</span></div>
+            <div class="step"><span class="sn">→</span><span><strong>Columns</strong>: optional second grouping (e.g., Year)</span></div>
+            <div class="step"><span class="sn">→</span><span><strong>Filters</strong>: add a filter dropdown at the top of the table</span></div>
+            <div class="step"><span class="sn">4</span><span>Right-click any value in the pivot → <strong>Value Field Settings</strong> to switch from Sum to Count, Average, Max, etc.</span></div>
+          </div>
+        </div>
+        <div class="tip g">💡 <span>When your source data changes, right-click the pivot table → <strong>Refresh</strong> to update it. Always refresh after adding new rows.</span></div>
+      </div>
+    </div>
+
+    <!-- INT 4 -->
+    <div class="lesson" id="ex-i4" data-level="intermediate" style="display:none">
+      <div class="lesson-hdr" onclick="toggleLesson('ex-i4')">
+        <div class="lesson-left"><span class="lesson-n">04</span><div class="lesson-info"><div class="lesson-title">Conditional Formatting</div><div class="lesson-meta">Color-code cells based on their values</div></div></div>
+        <div class="lesson-right"><span class="lesson-lv lv-int">Intermediate</span><span class="lesson-chevron">⌄</span></div>
+      </div>
+      <div class="lesson-body">
+        <div class="cs">
+          <div class="steps">
+            <div class="step"><span class="sn">1</span><span>Select the cells you want to format.</span></div>
+            <div class="step"><span class="sn">2</span><span>Go to <strong>Home → Conditional Formatting</strong>. Choose from:</span></div>
+            <div class="step"><span class="sn">→</span><span><strong>Highlight Cell Rules</strong>: color cells Greater Than, Less Than, Equal To, or containing specific text.</span></div>
+            <div class="step"><span class="sn">→</span><span><strong>Top/Bottom Rules</strong>: highlight the top 10 values, bottom 10%, above average, etc.</span></div>
+            <div class="step"><span class="sn">→</span><span><strong>Data Bars / Color Scales / Icon Sets</strong>: add visual indicators inside cells (like a mini bar chart).</span></div>
+            <div class="step"><span class="sn">3</span><span>To remove: Conditional Formatting → Clear Rules → Clear from selected cells.</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- INT 5 -->
+    <div class="lesson" id="ex-i5" data-level="intermediate" style="display:none">
+      <div class="lesson-hdr" onclick="toggleLesson('ex-i5')">
+        <div class="lesson-left"><span class="lesson-n">05</span><div class="lesson-info"><div class="lesson-title">Absolute vs. Relative References</div><div class="lesson-meta">The $ sign and why it matters</div></div></div>
+        <div class="lesson-right"><span class="lesson-lv lv-int">Intermediate</span><span class="lesson-chevron">⌄</span></div>
+      </div>
+      <div class="lesson-body">
+        <div class="cs">
+          <div class="code"><span class="op">Relative reference (changes when copied):</span>
+=A1   <span class="op">→</span> When copied down, becomes =A2, =A3, etc.
+
+<span class="op">Absolute reference (stays fixed when copied):</span>
+=<span class="fn">$A$1</span>  <span class="op">→</span> Always refers to A1, no matter where the formula is copied
+
+<span class="op">Mixed (lock one axis):</span>
+=<span class="fn">$A</span>1  <span class="op">→</span> Column A is locked, row changes
+=A<span class="fn">$1</span>  <span class="op">→</span> Row 1 is locked, column changes</div>
+        </div>
+        <div class="cs">
+          <div class="scenario"><strong>When you need it:</strong> You have a tax rate in cell B1. You write a formula in C2: <kbd>=A2*B1</kbd>. When you copy it down, it becomes <kbd>=A3*B2</kbd> — wrong. Use <kbd>=A2*$B$1</kbd> to lock B1 in place.</div>
+        </div>
+        <div class="tip g">💡 <span>Press <kbd>F4</kbd> while clicking or typing a cell reference to cycle through all four reference types: A1 → $A$1 → A$1 → $A1.</span></div>
+      </div>
+    </div>
+
+    <!-- INT 6 -->
+    <div class="lesson" id="ex-i6" data-level="intermediate" style="display:none">
+      <div class="lesson-hdr" onclick="toggleLesson('ex-i6')">
+        <div class="lesson-left"><span class="lesson-n">06</span><div class="lesson-info"><div class="lesson-title">Data Validation</div><div class="lesson-meta">Control what goes into a cell (dropdowns, limits)</div></div></div>
+        <div class="lesson-right"><span class="lesson-lv lv-int">Intermediate</span><span class="lesson-chevron">⌄</span></div>
+      </div>
+      <div class="lesson-body">
+        <div class="cs">
+          <div class="steps">
+            <div class="step"><span class="sn">1</span><span>Select a cell or range → <strong>Data → Data Validation</strong>.</span></div>
+            <div class="step"><span class="sn">2</span><span>Under Allow, choose: Whole Number, Decimal, Date, or <strong>List</strong> (creates a dropdown).</span></div>
+            <div class="step"><span class="sn">3</span><span>For a dropdown list: choose "List" → type options separated by commas, or select a range of cells.</span></div>
+            <div class="step"><span class="sn">4</span><span>Set an error message to show when invalid data is entered (Input Message tab).</span></div>
+          </div>
+        </div>
+        <div class="tip g">💡 <span>Data validation is essential for shared spreadsheets — it stops people from entering "N/a", "n/a", or "N/A" when you need clean, consistent data.</span></div>
+      </div>
+    </div>
+
+    <!-- INT 7 -->
+    <div class="lesson" id="ex-i7" data-level="intermediate" style="display:none">
+      <div class="lesson-hdr" onclick="toggleLesson('ex-i7')">
+        <div class="lesson-left"><span class="lesson-n">07</span><div class="lesson-info"><div class="lesson-title">Text Functions</div><div class="lesson-meta">CONCAT, LEFT, RIGHT, MID, TRIM, TEXT</div></div></div>
+        <div class="lesson-right"><span class="lesson-lv lv-int">Intermediate</span><span class="lesson-chevron">⌄</span></div>
+      </div>
+      <div class="lesson-body">
+        <div class="cs">
+          <div class="code"><span class="fn">=CONCAT(</span>A2, <span class="str">" "</span>, B2<span class="fn">)</span>   <span class="op">→</span> Combines first + last name
+
+<span class="fn">=LEFT(</span>A2, 3<span class="fn">)</span>          <span class="op">→</span> Returns the first 3 characters
+<span class="fn">=RIGHT(</span>A2, 4<span class="fn">)</span>         <span class="op">→</span> Returns the last 4 characters
+<span class="fn">=MID(</span>A2, 3, 5<span class="fn">)</span>        <span class="op">→</span> Returns 5 characters starting at position 3
+
+<span class="fn">=TRIM(</span>A2<span class="fn">)</span>             <span class="op">→</span> Removes extra spaces (very useful for imported data)
+<span class="fn">=UPPER(</span>A2<span class="fn">)</span>            <span class="op">→</span> ALL CAPS
+<span class="fn">=LOWER(</span>A2<span class="fn">)</span>            <span class="op">→</span> all lowercase
+<span class="fn">=PROPER(</span>A2<span class="fn">)</span>           <span class="op">→</span> Title Case
+
+<span class="fn">=TEXT(</span>A2, <span class="str">"MM/DD/YYYY"</span><span class="fn">)</span>  <span class="op">→</span> Format a date as text</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- INT 8 -->
+    <div class="lesson" id="ex-i8" data-level="intermediate" style="display:none">
+      <div class="lesson-hdr" onclick="toggleLesson('ex-i8')">
+        <div class="lesson-left"><span class="lesson-n">08</span><div class="lesson-info"><div class="lesson-title">Protecting & Sharing Workbooks</div><div class="lesson-meta">Lock cells, set permissions, co-author</div></div></div>
+        <div class="lesson-right"><span class="lesson-lv lv-int">Intermediate</span><span class="lesson-chevron">⌄</span></div>
+      </div>
+      <div class="lesson-body">
+        <div class="cs">
+          <div class="steps">
+            <div class="step"><span class="sn">→</span><span><strong>Protect Sheet</strong>: Review → Protect Sheet. Set a password. By default, all cells are locked — users can only view, not edit.</span></div>
+            <div class="step"><span class="sn">→</span><span>To allow editing in specific cells: select those cells first → Home → Format → Unlock Cells → then protect the sheet.</span></div>
+            <div class="step"><span class="sn">→</span><span><strong>Share workbook</strong>: Save to OneDrive → click Share (top-right) → invite collaborators by email. They can edit simultaneously in real time.</span></div>
+            <div class="step"><span class="sn">→</span><span>Track changes: Review → Track Changes (or just check the version history in OneDrive to see who changed what).</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /excel-lessons -->
+</div>
+
+<!-- ══ WORD ══ -->
+<div class="page" id="page-word">
+  <div class="pg-header pg-word">
+    <div class="pg-breadcrumb"><button onclick="showPage('home')">← Home</button><span>/</span><span>Word</span></div>
+    <div class="pg-title">Word</div>
+    <p class="pg-sub">Microsoft's word processor. From your first document to professional reports with automatic formatting.</p>
+  </div>
+  <div class="level-tabs">
+    <button class="ltab active-beg" id="wtab-b" onclick="setPageLevel('word','beginner')">🟢 Beginner</button>
+    <button class="ltab" id="wtab-i" onclick="setPageLevel('word','intermediate')">🟠 Intermediate</button>
+  </div>
+  <div class="lessons" id="word-lessons">
+
+    <div class="lesson" id="wd-b1" data-level="beginner">
+      <div class="lesson-hdr" onclick="toggleLesson('wd-b1')"><div class="lesson-left"><span class="lesson-n">01</span><div class="lesson-info"><div class="lesson-title">Creating & Saving Documents</div><div class="lesson-meta">New, Open, Save, Save As, AutoSave</div></div></div><div class="lesson-right"><span class="lesson-lv lv-beg">Beginner</span><span class="lesson-chevron">⌄</span></div></div>
+      <div class="lesson-body">
+        <div class="cs"><div class="steps">
+          <div class="step"><span class="sn">1</span><span>Open Word → <strong>Blank Document</strong>, or choose a template from the gallery (resumes, letters, reports).</span></div>
+          <div class="step"><span class="sn">2</span><span>Type your content. Word auto-wraps lines — only press <kbd>Enter</kbd> at the end of a paragraph, not each line.</span></div>
+          <div class="step"><span class="sn">3</span><span>Save with <kbd>Ctrl</kbd>+<kbd>S</kbd>. First time, Word asks for a file name and location.</span></div>
+          <div class="step"><span class="sn">4</span><span><strong>Save As</strong> (<kbd>F12</kbd>): save a copy with a new name, location, or file format.</span></div>
+          <div class="step"><span class="sn">5</span><span><strong>AutoSave</strong> (top-left toggle): works when saved to OneDrive. Saves every few seconds automatically.</span></div>
+        </div></div>
+        <div class="tip b">💡 <span>Enable AutoSave for anything important. The alternative is losing an hour of work to a crash — it happens.</span></div>
+      </div>
+    </div>
+
+    <div class="lesson" id="wd-b2" data-level="beginner">
+      <div class="lesson-hdr" onclick="toggleLesson('wd-b2')"><div class="lesson-left"><span class="lesson-n">02</span><div class="lesson-info"><div class="lesson-title">Basic Text Formatting</div><div class="lesson-meta">Fonts, bold, alignment, and spacing</div></div></div><div class="lesson-right"><span class="lesson-lv lv-beg">Beginner</span><span class="lesson-chevron">⌄</span></div></div>
+      <div class="lesson-body">
+        <div class="cs"><div class="steps">
+          <div class="step"><span class="sn">→</span><span>Select text first: click and drag, or <kbd>Ctrl</kbd>+<kbd>A</kbd> to select all.</span></div>
+          <div class="step"><span class="sn">→</span><span>Apply from <strong>Home tab</strong>: font, size, bold (<kbd>Ctrl</kbd>+<kbd>B</kbd>), italic (<kbd>Ctrl</kbd>+<kbd>I</kbd>), underline (<kbd>Ctrl</kbd>+<kbd>U</kbd>), color, alignment.</span></div>
+          <div class="step"><span class="sn">→</span><span>Alignment: Left (<kbd>Ctrl</kbd>+<kbd>L</kbd>), Center (<kbd>Ctrl</kbd>+<kbd>E</kbd>), Right (<kbd>Ctrl</kbd>+<kbd>R</kbd>), Justify (<kbd>Ctrl</kbd>+<kbd>J</kbd>).</span></div>
+          <div class="step"><span class="sn">→</span><span>Line spacing: Home → Line and Paragraph Spacing dropdown → choose 1.0, 1.5, 2.0, or custom.</span></div>
+        </div></div>
+        <div class="cs"><div class="cs-label">Key shortcuts</div><div class="grid2">
+          <div class="sc"><span class="sc-d">Bold</span><span><kbd>Ctrl</kbd>+<kbd>B</kbd></span></div>
+          <div class="sc"><span class="sc-d">Italic</span><span><kbd>Ctrl</kbd>+<kbd>I</kbd></span></div>
+          <div class="sc"><span class="sc-d">Underline</span><span><kbd>Ctrl</kbd>+<kbd>U</kbd></span></div>
+          <div class="sc"><span class="sc-d">Clear all formatting</span><span><kbd>Ctrl</kbd>+<kbd>Space</kbd></span></div>
+          <div class="sc"><span class="sc-d">Undo</span><span><kbd>Ctrl</kbd>+<kbd>Z</kbd></span></div>
+          <div class="sc"><span class="sc-d">Find text</span><span><kbd>Ctrl</kbd>+<kbd>F</kbd></span></div>
+        </div></div>
+      </div>
+    </div>
+
+    <div class="lesson" id="wd-b3" data-level="beginner">
+      <div class="lesson-hdr" onclick="toggleLesson('wd-b3')"><div class="lesson-left"><span class="lesson-n">03</span><div class="lesson-info"><div class="lesson-title">Lists & Tables</div><div class="lesson-meta">Bullets, numbered lists, and basic tables</div></div></div><div class="lesson-right"><span class="lesson-lv lv-beg">Beginner</span><span class="lesson-chevron">⌄</span></div></div>
+      <div class="lesson-body">
+        <div class="cs"><div class="steps">
+          <div class="step"><span class="sn">→</span><span><strong>Bullet list</strong>: Home → Bullets icon (or type a dash + space to auto-start). Press <kbd>Tab</kbd> to indent a level.</span></div>
+          <div class="step"><span class="sn">→</span><span><strong>Numbered list</strong>: Home → Numbering icon. Word auto-continues numbering.</span></div>
+          <div class="step"><span class="sn">→</span><span><strong>Table</strong>: Insert → Table → drag to select columns/rows. Press <kbd>Tab</kbd> inside a table to move to the next cell. A new row is added when you Tab from the last cell.</span></div>
+          <div class="step"><span class="sn">→</span><span>Style your table from the <strong>Table Design</strong> tab that appears when a table is selected.</span></div>
+        </div></div>
+        <div class="quiz">
+          <div class="quiz-lbl">Quick Check</div>
+          <div class="quiz-q">You're in the last cell of a Word table and press Tab. What happens?</div>
+          <div class="quiz-opts">
+            <button class="qopt" onclick="answer(this,'wrong')">Nothing — Tab doesn't work in tables</button>
+            <button class="qopt" onclick="answer(this,'wrong')">You move to the cell to the right</button>
+            <button class="qopt" onclick="answer(this,'correct')">A new row is added to the table</button>
+          </div>
+          <div class="qfb" id="qf-wd-b3">✅ Correct! Tab from the last cell creates a new row automatically.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="lesson" id="wd-b4" data-level="beginner">
+      <div class="lesson-hdr" onclick="toggleLesson('wd-b4')"><div class="lesson-left"><span class="lesson-n">04</span><div class="lesson-info"><div class="lesson-title">Page Layout</div><div class="lesson-meta">Margins, orientation, headers, footers, page breaks</div></div></div><div class="lesson-right"><span class="lesson-lv lv-beg">Beginner</span><span class="lesson-chevron">⌄</span></div></div>
+      <div class="lesson-body">
+        <div class="cs"><div class="steps">
+          <div class="step"><span class="sn">→</span><span><strong>Layout tab</strong>: set margins (Normal = 1 inch), page size, and orientation (Portrait/Landscape).</span></div>
+          <div class="step"><span class="sn">→</span><span><strong>Page Break</strong>: <kbd>Ctrl</kbd>+<kbd>Enter</kbd> forces the next content onto a new page. Never use 10 blank lines to push text — use a page break.</span></div>
+          <div class="step"><span class="sn">→</span><span><strong>Headers/Footers</strong>: Insert → Header or Footer. Add page numbers, document title, or date. Double-click below the header line to return to the main document.</span></div>
+        </div></div>
+      </div>
+    </div>
+
+    <div class="lesson" id="wd-b5" data-level="beginner">
+      <div class="lesson-hdr" onclick="toggleLesson('wd-b5')"><div class="lesson-left"><span class="lesson-n">05</span><div class="lesson-info"><div class="lesson-title">Spellcheck & Grammar</div><div class="lesson-meta">Proofread before you share</div></div></div><div class="lesson-right"><span class="lesson-lv lv-beg">Beginner</span><span class="lesson-chevron">⌄</span></div></div>
+      <div class="lesson-body">
+        <div class="cs"><div class="steps">
+          <div class="step"><span class="sn">→</span><span>Red squiggly underline = spelling error. Blue squiggly = grammar or style suggestion.</span></div>
+          <div class="step"><span class="sn">→</span><span>Right-click underlined text to see suggestions. Click a suggestion to apply it.</span></div>
+          <div class="step"><span class="sn">→</span><span>Full check: press <kbd>F7</kbd> or go to <strong>Review → Spelling & Grammar</strong>. Works through the entire document.</span></div>
+          <div class="step"><span class="sn">→</span><span><strong>Word Count</strong>: Review → Word Count, or see it live in the status bar at the bottom of the screen.</span></div>
+        </div></div>
+        <div class="tip b">💡 <span>Spellcheck won't catch "their" vs "there" or "your" vs "you're" — always read through your document manually before sending.</span></div>
+      </div>
+    </div>
+
+    <div class="lesson" id="wd-b6" data-level="beginner">
+      <div class="lesson-hdr" onclick="toggleLesson('wd-b6')"><div class="lesson-left"><span class="lesson-n">06</span><div class="lesson-info"><div class="lesson-title">Printing & Sharing</div><div class="lesson-meta">Print, export to PDF, share via email or OneDrive</div></div></div><div class="lesson-right"><span class="lesson-lv lv-beg">Beginner</span><span class="lesson-chevron">⌄</span></div></div>
+      <div class="lesson-body">
+        <div class="cs"><div class="steps">
+          <div class="step"><span class="sn">→</span><span><kbd>Ctrl</kbd>+<kbd>P</kbd> opens the Print dialog. Preview your document on the right before printing.</span></div>
+          <div class="step"><span class="sn">→</span><span><strong>Export as PDF</strong>: File → Export → Create PDF/XPS. PDFs preserve formatting across all devices.</span></div>
+          <div class="step"><span class="sn">→</span><span><strong>Share via OneDrive</strong>: Click Share (top-right) → enter email → set permission (Can View or Can Edit).</span></div>
+          <div class="step"><span class="sn">→</span><span><strong>Email as attachment</strong>: File → Share → Email → Send as Attachment. Opens Outlook with the file already attached.</span></div>
+        </div></div>
+      </div>
+    </div>
+
+    <!-- INTERMEDIATE WORD -->
+    <div class="lesson" id="wd-i1" data-level="intermediate" style="display:none">
+      <div class="lesson-hdr" onclick="toggleLesson('wd-i1')"><div class="lesson-left"><span class="lesson-n">01</span><div class="lesson-info"><div class="lesson-title">Styles & Headings</div><div class="lesson-meta">Structure documents the right way</div></div></div><div class="lesson-right"><span class="lesson-lv lv-int">Intermediate</span><span class="lesson-chevron">⌄</span></div></div>
+      <div class="lesson-body">
+        <div class="cs"><div class="steps">
+          <div class="step"><span class="sn">→</span><span><strong>Styles</strong> (Home tab, Styles group) apply pre-defined formatting: Heading 1, Heading 2, Normal, Quote, etc.</span></div>
+          <div class="step"><span class="sn">→</span><span>Using Heading styles isn't just cosmetic — it creates real document structure. The Navigation Pane, Table of Contents, and Outline View all depend on them.</span></div>
+          <div class="step"><span class="sn">→</span><span>Right-click any style → <strong>Modify</strong> to change font, size, color for that style throughout the document.</span></div>
+          <div class="step"><span class="sn">→</span><span>To apply a style: select text → click the style. The whole document updates instantly when you modify a style.</span></div>
+        </div></div>
+        <div class="tip b">💡 <span>View → Navigation Pane shows your Heading structure as an outline. Click any heading to jump to that section instantly.</span></div>
+      </div>
+    </div>
+
+    <div class="lesson" id="wd-i2" data-level="intermediate" style="display:none">
+      <div class="lesson-hdr" onclick="toggleLesson('wd-i2')"><div class="lesson-left"><span class="lesson-n">02</span><div class="lesson-info"><div class="lesson-title">Table of Contents</div><div class="lesson-meta">Auto-generate a TOC from your headings</div></div></div><div class="lesson-right"><span class="lesson-lv lv-int">Intermediate</span><span class="lesson-chevron">⌄</span></div></div>
+      <div class="lesson-body">
+        <div class="cs"><div class="steps">
+          <div class="step"><span class="sn">1</span><span>Apply Heading 1, Heading 2 styles throughout your document (see Styles lesson above).</span></div>
+          <div class="step"><span class="sn">2</span><span>Click where you want the TOC (usually page 2).</span></div>
+          <div class="step"><span class="sn">3</span><span>References → Table of Contents → choose Automatic Table 1 or 2.</span></div>
+          <div class="step"><span class="sn">4</span><span>The TOC appears with headings and page numbers. If you edit the document, right-click the TOC → <strong>Update Field</strong> → Update entire table.</span></div>
+        </div></div>
+      </div>
+    </div>
+
+    <div class="lesson" id="wd-i3" data-level="intermediate" style="display:none">
+      <div class="lesson-hdr" onclick="toggleLesson('wd-i3')"><div class="lesson-left"><span class="lesson-n">03</span><div class="lesson-info"><div class="lesson-title">Track Changes & Comments</div><div class="lesson-meta">Collaborate without overwriting each other</div></div></div><div class="lesson-right"><span class="lesson-lv lv-int">Intermediate</span><span class="lesson-chevron">⌄</span></div></div>
+      <div class="lesson-body">
+        <div class="cs"><div class="steps">
+          <div class="step"><span class="sn">→</span><span><strong>Track Changes</strong>: Review → Track Changes (toggle on). Every edit is now color-coded by author — deletions show as strikethrough, additions are underlined.</span></div>
+          <div class="step"><span class="sn">→</span><span>Accept or reject changes: click a tracked change → Review → Accept or Reject. Or use "Accept All" to approve everything at once.</span></div>
+          <div class="step"><span class="sn">→</span><span><strong>Comments</strong>: select text → Review → New Comment. A bubble appears in the margin. Others can Reply to it. When resolved, click the comment → Resolve.</span></div>
+        </div></div>
+        <div class="tip b">💡 <span>When receiving a document with track changes, go to Review → Show Markup to see all changes. Print the "Final" view (no markup) when you're done reviewing.</span></div>
+      </div>
+    </div>
+
+    <div class="lesson" id="wd-i4" data-level="intermediate" style="display:none">
+      <div class="lesson-hdr" onclick="toggleLesson('wd-i4')"><div class="lesson-left"><span class="lesson-n">04</span><div class="lesson-info"><div class="lesson-title">Mail Merge</div><div class="lesson-meta">Send personalized letters or emails at scale</div></div></div><div class="lesson-right"><span class="lesson-lv lv-int">Intermediate</span><span class="lesson-chevron">⌄</span></div></div>
+      <div class="lesson-body">
+        <div class="scenario"><strong>Scenario:</strong> You need to send 200 personalized letters — same content, but each one has a different name, address, and account number. Mail Merge does this in minutes.</div>
+        <div class="cs"><div class="steps">
+          <div class="step"><span class="sn">1</span><span>Prepare a spreadsheet (Excel) with columns: First Name, Last Name, Address, etc. Each row = one recipient.</span></div>
+          <div class="step"><span class="sn">2</span><span>In Word: Mailings → Start Mail Merge → Letters (or Email Messages).</span></div>
+          <div class="step"><span class="sn">3</span><span>Select Recipients → Use an Existing List → browse to your Excel file.</span></div>
+          <div class="step"><span class="sn">4</span><span>Write your letter. Where personalization goes, click Insert Merge Field → pick the column name (e.g., «First_Name»).</span></div>
+          <div class="step"><span class="sn">5</span><span>Preview Results → Finish & Merge → Print Documents or Send Email Messages.</span></div>
+        </div></div>
+      </div>
+    </div>
+
+    <div class="lesson" id="wd-i5" data-level="intermediate" style="display:none">
+      <div class="lesson-hdr" onclick="toggleLesson('wd-i5')"><div class="lesson-left"><span class="lesson-n">05</span><div class="lesson-info"><div class="lesson-title">Find & Replace</div><div class="lesson-meta">Update text and formatting in bulk</div></div></div><div class="lesson-right"><span class="lesson-lv lv-int">Intermediate</span><span class="lesson-chevron">⌄</span></div></div>
+      <div class="lesson-body">
+        <div class="cs"><div class="steps">
+          <div class="step"><span class="sn">1</span><span>Press <kbd>Ctrl</kbd>+<kbd>H</kbd> to open Find & Replace.</span></div>
+          <div class="step"><span class="sn">2</span><span>Find what: type the text to find. Replace with: type the replacement.</span></div>
+          <div class="step"><span class="sn">3</span><span>Click <strong>Replace All</strong> to change every instance at once, or <strong>Replace</strong> to go one by one.</span></div>
+          <div class="step"><span class="sn">4</span><span>Click <strong>More &gt;&gt;</strong> to replace formatting too — e.g., find all red text and replace with blue, or find all "Bold" text.</span></div>
+        </div></div>
+        <div class="tip b">💡 <span>Find & Replace with <strong>Match case</strong> checked treats "Word" and "word" differently. Useful when replacing a proper noun.</span></div>
+      </div>
+    </div>
+
+    <div class="lesson" id="wd-i6" data-level="intermediate" style="display:none">
+      <div class="lesson-hdr" onclick="toggleLesson('wd-i6')"><div class="lesson-left"><span class="lesson-n">06</span><div class="lesson-info"><div class="lesson-title">Templates & Document Themes</div><div class="lesson-meta">Professional look, zero design skills needed</div></div></div><div class="lesson-right"><span class="lesson-lv lv-int">Intermediate</span><span class="lesson-chevron">⌄</span></div></div>
+      <div class="lesson-body">
+        <div class="cs"><div class="steps">
+          <div class="step"><span class="sn">→</span><span><strong>Built-in templates</strong>: File → New → search for Resume, Report, Letter, Invoice, etc. Open one and replace the placeholder text.</span></div>
+          <div class="step"><span class="sn">→</span><span><strong>Document Theme</strong>: Design tab → Themes. Changes the font and color palette for the whole document at once.</span></div>
+          <div class="step"><span class="sn">→</span><span><strong>Save as template</strong>: File → Save As → change format to Word Template (.dotx). Others can open your template and create new documents from it without overwriting the original.</span></div>
+        </div></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══ POWERPOINT ══ -->
+<div class="page" id="page-powerpoint">
+  <div class="pg-header pg-ppt">
+    <div class="pg-breadcrumb"><button onclick="showPage('home')">← Home</button><span>/</span><span>PowerPoint</span></div>
+    <div class="pg-title">PowerPoint</div>
+    <p class="pg-sub">Build presentations that communicate clearly. From blank slide to polished deck ready to present.</p>
+  </div>
+  <div class="level-tabs">
+    <button class="ltab active-beg" id="ptab-b" onclick="setPageLevel('powerpoint','beginner')">🟢 Beginner</button>
+    <button class="ltab" id="ptab-i" onclick="setPageLevel('powerpoint','intermediate')">🟠 Intermediate</button>
+  </div>
+  <div class="lessons" id="powerpoint-lessons">
+
+    <div class="lesson" id="pp-b1" data-level="beginner">
+      <div class="lesson-hdr" onclick="toggleLesson('pp-b1')"><div class="lesson-left"><span class="lesson-n">01</span><div class="lesson-info"><div class="lesson-title">The PowerPoint Interface</div><div class="lesson-meta">Slide panel, editing area, notes pane, ribbon</div></div></div><div class="lesson-right"><span class="lesson-lv lv-beg">Beginner</span><span class="lesson-chevron">⌄</span></div></div>
+      <div class="lesson-body">
+        <div class="cs"><div class="steps">
+          <div class="step"><span class="sn">→</span><span><strong>Slide Panel (left)</strong>: thumbnail list of all your slides. Click to select, drag to reorder.</span></div>
+          <div class="step"><span class="sn">→</span><span><strong>Editing Area (center)</strong>: the current slide. Click text boxes to edit, drag elements to reposition.</span></div>
+          <div class="step"><span class="sn">→</span><span><strong>Notes Pane (bottom)</strong>: type speaker notes here. The audience won't see them, but you can during Presenter View.</span></div>
+          <div class="step"><span class="sn">→</span><span><strong>Ribbon (top)</strong>: Home, Insert, Design, Transitions, Animations, Slide Show tabs — each controls different aspects of your deck.</span></div>
+        </div></div>
+      </div>
+    </div>
+
+    <div class="lesson" id="pp-b2" data-level="beginner">
+      <div class="lesson-hdr" onclick="toggleLesson('pp-b2')"><div class="lesson-left"><span class="lesson-n">02</span><div class="lesson-info"><div class="lesson-title">Adding & Arranging Slides</div><div class="lesson-meta">New slides, layouts, duplicating, reordering</div></div></div><div class="lesson-right"><span class="lesson-lv lv-beg">Beginner</span><span class="lesson-chevron">⌄</span></div></div>
+      <div class="lesson-body">
+        <div class="cs"><div class="steps">
+          <div class="step"><span class="sn">1</span><span>Add a slide: <kbd>Ctrl</kbd>+<kbd>M</kbd>, or right-click in the slide panel → New Slide.</span></div>
+          <div class="step"><span class="sn">2</span><span>Change layout: Home → Layout dropdown. Layouts control where placeholders appear (Title, Content, Two Content, Blank, etc.).</span></div>
+          <div class="step"><span class="sn">3</span><span>Duplicate a slide: right-click in the panel → Duplicate Slide. Keeps the same layout and design.</span></div>
+          <div class="step"><span class="sn">4</span><span>Reorder: drag slides in the panel, or use <strong>View → Slide Sorter</strong> for a bird's-eye view of the whole deck.</span></div>
+        </div></div>
+        <div class="tip o">💡 <span>The <strong>Slide Sorter</strong> view (View tab) is the fastest way to restructure a long deck — drag slides around like cards on a table.</span></div>
+      </div>
+    </div>
+
+    <div class="lesson" id="pp-b3" data-level="beginner">
+      <div class="lesson-hdr" onclick="toggleLesson('pp-b3')"><div class="lesson-left"><span class="lesson-n">03</span><div class="lesson-info"><div class="lesson-title">Themes & Design</div><div class="lesson-meta">Apply a cohesive look to the whole deck</div></div></div><div class="lesson-right"><span class="lesson-lv lv-beg">Beginner</span><span class="lesson-chevron">⌄</span></div></div>
+      <div class="lesson-body">
+        <div class="cs"><div class="steps">
+          <div class="step"><span class="sn">→</span><span><strong>Design tab → Themes</strong>: click any theme to apply it to the whole deck instantly. Each has its own font, color, and background style.</span></div>
+          <div class="step"><span class="sn">→</span><span><strong>Variants</strong>: to the right of themes, pick a color variant of the same theme.</span></div>
+          <div class="step"><span class="sn">→</span><span><strong>Background</strong>: Design → Format Background → choose solid, gradient, or image.</span></div>
+        </div></div>
+        <div class="tip o">💡 <span>Apply your theme first, before adding content — changing themes after can reposition text boxes and images in unexpected ways.</span></div>
+      </div>
+    </div>
+
+    <div class="lesson" id="pp-b4" data-level="beginner">
+      <div class="lesson-hdr" onclick="toggleLesson('pp-b4')"><div class="lesson-left"><span class="lesson-n">04</span><div class="lesson-info"><div class="lesson-title">Adding Text, Images & Shapes</div><div class="lesson-meta">Text boxes, photos, icons, and diagrams</div></div></div><div class="lesson-right"><span class="lesson-lv lv-beg">Beginner</span><span class="lesson-chevron">⌄</span></div></div>
+      <div class="lesson-body">
+        <div class="cs"><div class="steps">
+          <div class="step"><span class="sn">→</span><span><strong>Text boxes</strong>: click a placeholder and type. Or Insert → Text Box to draw a custom one anywhere.</span></div>
+          <div class="step"><span class="sn">→</span><span><strong>Images</strong>: Insert → Pictures → From Device, or Stock Images for royalty-free photos. Drag corners to resize (hold Shift to keep proportions).</span></div>
+          <div class="step"><span class="sn">→</span><span><strong>Shapes</strong>: Insert → Shapes. Draw arrows, boxes, callouts, and more. Right-click a shape → Add Text to type inside it.</span></div>
+          <div class="step"><span class="sn">→</span><span><strong>Icons</strong>: Insert → Icons. Search from thousands of scalable graphics — great for professional slides.</span></div>
+        </div></div>
+        <div class="quiz">
+          <div class="quiz-lbl">Quick Check</div>
+          <div class="quiz-q">You want to add a royalty-free professional graphic to a slide without uploading an image file. What should you use?</div>
+          <div class="quiz-opts">
+            <button class="qopt" onclick="answer(this,'wrong')">Insert → Clip Art</button>
+            <button class="qopt" onclick="answer(this,'correct')">Insert → Icons</button>
+            <button class="qopt" onclick="answer(this,'wrong')">Insert → Text Box</button>
+          </div>
+          <div class="qfb" id="qf-pp-b4">✅ Correct! Icons are built-in, scalable, and look professional. Clip Art was removed from modern Office versions.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="lesson" id="pp-b5" data-level="beginner">
+      <div class="lesson-hdr" onclick="toggleLesson('pp-b5')"><div class="lesson-left"><span class="lesson-n">05</span><div class="lesson-info"><div class="lesson-title">Running a Slideshow</div><div class="lesson-meta">Present mode, keyboard controls, and exiting</div></div></div><div class="lesson-right"><span class="lesson-lv lv-beg">Beginner</span><span class="lesson-chevron">⌄</span></div></div>
+      <div class="lesson-body">
+        <div class="cs"><div class="steps">
+          <div class="step"><span class="sn">→</span><span>Start from slide 1: press <kbd>F5</kbd>. Start from current slide: <kbd>Shift</kbd>+<kbd>F5</kbd>.</span></div>
+          <div class="step"><span class="sn">→</span><span>Advance: click, press <kbd>Space</kbd> or <kbd>→</kbd> arrow. Go back: <kbd>←</kbd> arrow.</span></div>
+          <div class="step"><span class="sn">→</span><span>Jump to a slide: type the slide number and press <kbd>Enter</kbd>.</span></div>
+          <div class="step"><span class="sn">→</span><span>Press <kbd>B</kbd> to blank the screen black (pause the presentation). Press again to resume.</span></div>
+          <div class="step"><span class="sn">→</span><span>Exit: press <kbd>Esc</kbd>.</span></div>
+        </div></div>
+      </div>
+    </div>
+
+    <div class="lesson" id="pp-b6" data-level="beginner">
+      <div class="lesson-hdr" onclick="toggleLesson('pp-b6')"><div class="lesson-left"><span class="lesson-n">06</span><div class="lesson-info"><div class="lesson-title">Saving & Exporting</div><div class="lesson-meta">PPTX, PDF, and sharing options</div></div></div><div class="lesson-right"><span class="lesson-lv lv-beg">Beginner</span><span class="lesson-chevron">⌄</span></div></div>
+      <div class="lesson-body">
+        <div class="cs"><div class="steps">
+          <div class="step"><span class="sn">→</span><span>Save: <kbd>Ctrl</kbd>+<kbd>S</kbd>. Saves as .pptx (editable PowerPoint file).</span></div>
+          <div class="step"><span class="sn">→</span><span>Export as PDF: File → Export → Create PDF/XPS. Good for sharing when you don't want people editing it.</span></div>
+          <div class="step"><span class="sn">→</span><span>Export as video: File → Export → Create a Video. Choose resolution and timing — great for recorded presentations.</span></div>
+          <div class="step"><span class="sn">→</span><span>Share: Click Share (top-right) to invite collaborators via OneDrive link.</span></div>
+        </div></div>
+      </div>
+    </div>
+
+    <!-- INTERMEDIATE PPT -->
+    <div class="lesson" id="pp-i1" data-level="intermediate" style="display:none">
+      <div class="lesson-hdr" onclick="toggleLesson('pp-i1')"><div class="lesson-left"><span class="lesson-n">01</span><div class="lesson-info"><div class="lesson-title">Slide Master</div><div class="lesson-meta">Control the design of every slide from one place</div></div></div><div class="lesson-right"><span class="lesson-lv lv-int">Intermediate</span><span class="lesson-chevron">⌄</span></div></div>
+      <div class="lesson-body">
+        <div class="cs"><div class="steps">
+          <div class="step"><span class="sn">→</span><span>View → Slide Master opens the master template. Changes here apply to every slide that uses that layout.</span></div>
+          <div class="step"><span class="sn">→</span><span>Add a logo or footer here once, and it appears on every slide automatically — no copy-pasting.</span></div>
+          <div class="step"><span class="sn">→</span><span>Edit fonts and colors in Slide Master to override the theme defaults consistently.</span></div>
+          <div class="step"><span class="sn">→</span><span>When done editing: Slide Master tab → Close Master View to return to normal editing.</span></div>
+        </div></div>
+        <div class="tip o">💡 <span>Slide Master is how you build a company deck template — set it up once, share the template file, and everyone gets consistent branding automatically.</span></div>
+      </div>
+    </div>
+
+    <div class="lesson" id="pp-i2" data-level="intermediate" style="display:none">
+      <div class="lesson-hdr" onclick="toggleLesson('pp-i2')"><div class="lesson-left"><span class="lesson-n">02</span><div class="lesson-info"><div class="lesson-title">Animations & Transitions</div><div class="lesson-meta">Add motion without making it a circus</div></div></div><div class="lesson-right"><span class="lesson-lv lv-int">Intermediate</span><span class="lesson-chevron">⌄</span></div></div>
+      <div class="lesson-body">
+        <div class="cs">
+          <div class="cs-label">Transitions (slide to slide)</div>
+          <div class="steps">
+            <div class="step"><span class="sn">→</span><span>Transitions tab → pick an effect (Fade, Push, Morph, etc.). Click <strong>Apply to All</strong> for consistency.</span></div>
+            <div class="step"><span class="sn">→</span><span><strong>Morph</strong> is the most impressive: duplicate a slide, move/resize objects, and Morph animates the change smoothly.</span></div>
+          </div>
+        </div>
+        <div class="cs">
+          <div class="cs-label">Animations (objects on a slide)</div>
+          <div class="steps">
+            <div class="step"><span class="sn">1</span><span>Select an object → Animations tab → choose an effect (Appear, Fade, Fly In, etc.).</span></div>
+            <div class="step"><span class="sn">2</span><span>Click <strong>Animation Pane</strong> to see and reorder all animations on a slide.</span></div>
+            <div class="step"><span class="sn">3</span><span>Set timing: On Click (manual), With Previous, or After Previous (auto-plays in sequence).</span></div>
+          </div>
+        </div>
+        <div class="tip o">💡 <span>Less is more. One consistent transition + subtle Fade-in animations beats 10 different flying effects. Audiences notice when animations feel overdone.</span></div>
+      </div>
+    </div>
+
+    <div class="lesson" id="pp-i3" data-level="intermediate" style="display:none">
+      <div class="lesson-hdr" onclick="toggleLesson('pp-i3')"><div class="lesson-left"><span class="lesson-n">03</span><div class="lesson-info"><div class="lesson-title">SmartArt & Charts</div><div class="lesson-meta">Visualize processes, hierarchies, and data</div></div></div><div class="lesson-right"><span class="lesson-lv lv-int">Intermediate</span><span class="lesson-chevron">⌄</span></div></div>
+      <div class="lesson-body">
+        <div class="cs"><div class="steps">
+          <div class="step"><span class="sn">→</span><span><strong>SmartArt</strong>: Insert → SmartArt. Choose from List, Process, Cycle, Hierarchy, Relationship, Matrix, or Pyramid diagrams.</span></div>
+          <div class="step"><span class="sn">→</span><span>Type in the text pane on the left — SmartArt auto-formats it into the diagram. Change colors via SmartArt Design tab.</span></div>
+          <div class="step"><span class="sn">→</span><span><strong>Charts</strong>: Insert → Chart. Choose type, enter data in the mini Excel sheet that opens, close it. The chart appears on the slide and updates from the data.</span></div>
+          <div class="step"><span class="sn">→</span><span>To paste an Excel chart: copy it in Excel → in PowerPoint, Paste Special → Paste as Picture (static) or Link (auto-updates when Excel changes).</span></div>
+        </div></div>
+      </div>
+    </div>
+
+    <div class="lesson" id="pp-i4" data-level="intermediate" style="display:none">
+      <div class="lesson-hdr" onclick="toggleLesson('pp-i4')"><div class="lesson-left"><span class="lesson-n">04</span><div class="lesson-info"><div class="lesson-title">Presenter View & Speaker Notes</div><div class="lesson-meta">Present professionally with notes only you can see</div></div></div><div class="lesson-right"><span class="lesson-lv lv-int">Intermediate</span><span class="lesson-chevron">⌄</span></div></div>
+      <div class="lesson-body">
+        <div class="cs"><div class="steps">
+          <div class="step"><span class="sn">1</span><span>Connect to a projector or second screen. Go to <strong>Slide Show → Use Presenter View</strong>.</span></div>
+          <div class="step"><span class="sn">2</span><span>Your screen shows: current slide (large), next slide (small), speaker notes, a timer, and slide controls.</span></div>
+          <div class="step"><span class="sn">3</span><span>The audience only sees the current slide full-screen.</span></div>
+          <div class="step"><span class="sn">4</span><span>Use the <strong>Zoom</strong> tool in Presenter View (magnifying glass) to zoom into a part of the slide during presentation without the audience seeing you navigate.</span></div>
+        </div></div>
+        <div class="tip o">💡 <span>Write speaker notes in the Notes Pane while building your deck. Bullet points, not a script — notes are a reminder, not a teleprompter.</span></div>
+      </div>
+    </div>
+
+    <div class="lesson" id="pp-i5" data-level="intermediate" style="display:none">
+      <div class="lesson-hdr" onclick="toggleLesson('pp-i5')"><div class="lesson-left"><span class="lesson-n">05</span><div class="lesson-info"><div class="lesson-title">Hyperlinks & Action Buttons</div><div class="lesson-meta">Make interactive, non-linear presentations</div></div></div><div class="lesson-right"><span class="lesson-lv lv-int">Intermediate</span><span class="lesson-chevron">⌄</span></div></div>
+      <div class="lesson-body">
+        <div class="cs"><div class="steps">
+          <div class="step"><span class="sn">→</span><span><strong>Hyperlink to a slide</strong>: select text or object → Insert → Link → Place in This Document → pick the slide. Click during presentation to jump there.</span></div>
+          <div class="step"><span class="sn">→</span><span><strong>Hyperlink to a website</strong>: same process → select "Existing File or Web Page" → paste URL.</span></div>
+          <div class="step"><span class="sn">→</span><span><strong>Action Buttons</strong>: Insert → Shapes → scroll to the bottom for Action Buttons (Home, Back, Forward, etc.). Auto-configured to navigate the deck.</span></div>
+        </div></div>
+        <div class="tip o">💡 <span>Hyperlinks are great for FAQ slides — build a hidden slide with extra detail, and link to it only if someone asks the question.</span></div>
+      </div>
+    </div>
+
+    <div class="lesson" id="pp-i6" data-level="intermediate" style="display:none">
+      <div class="lesson-hdr" onclick="toggleLesson('pp-i6')"><div class="lesson-left"><span class="lesson-n">06</span><div class="lesson-info"><div class="lesson-title">Design Principles for Better Slides</div><div class="lesson-meta">Look professional without a design degree</div></div></div><div class="lesson-right"><span class="lesson-lv lv-int">Intermediate</span><span class="lesson-chevron">⌄</span></div></div>
+      <div class="lesson-body">
+        <div class="cs">
+          <div class="cs-label">The rules that separate good slides from bad ones</div>
+          <table class="tbl">
+            <tr><th>Rule</th><th>What it means</th></tr>
+            <tr><td><strong>One idea per slide</strong></td><td>If your slide has 3 points, it might be 3 slides.</td></tr>
+            <tr><td><strong>6×6 max</strong></td><td>No more than 6 bullets, 6 words each. Reading slides = losing audience.</td></tr>
+            <tr><td><strong>Contrast</strong></td><td>Dark text on light, or light text on dark. Never gray on gray.</td></tr>
+            <tr><td><strong>Alignment</strong></td><td>Use the Align tools (Format tab) — nothing looks worse than slightly off-center.</td></tr>
+            <tr><td><strong>White space</strong></td><td>Empty space is intentional. Don't fill every pixel.</td></tr>
+            <tr><td><strong>Consistent fonts</strong></td><td>2 fonts max — one for headings, one for body. Stick to them.</td></tr>
+          </table>
+        </div>
+        <div class="tip o">💡 <span>Use <strong>Designer</strong> (Home tab → Designer, or the lightbulb icon) — PowerPoint's AI layout tool. It suggests professional layouts for your current slide content.</span></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+</main>
+</div>
+
+<script>
+let globalLevel = 'beginner';
+const pageLevels = { outlook:'beginner', excel:'beginner', word:'beginner', powerpoint:'beginner' };
+const completed = new Set();
+
+// Count all lessons
+const TOTAL = document.querySelectorAll('.lesson').length;
+
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  document.querySelectorAll('.nav-btn').forEach(b=>{
+    if(b.getAttribute('onclick')?.includes("'"+id+"'")) b.classList.add('active');
+  });
+}
+
+function setGlobalLevel(lvl){
+  globalLevel = lvl;
+  document.getElementById('global-beg').className = 'lv-btn' + (lvl==='beginner'?' active-beg':'');
+  document.getElementById('global-int').className = 'lv-btn' + (lvl==='intermediate'?' active-int':'');
+  ['outlook','excel','word','powerpoint'].forEach(app => setPageLevel(app, lvl));
+}
+
+function setPageLevel(app, lvl){
+  pageLevels[app] = lvl;
+  const container = document.getElementById(app+'-lessons');
+  if(!container) return;
+  container.querySelectorAll('.lesson').forEach(l=>{
+    l.style.display = l.dataset.level === lvl ? '' : 'none';
+  });
+  const tabPrefixes = {outlook:'otab',excel:'etab',word:'wtab',powerpoint:'ptab'};
+  const pre = tabPrefixes[app];
+  if(pre){
+    const bb = document.getElementById(pre+'-b');
+    const bi = document.getElementById(pre+'-i');
+    if(bb) bb.className = 'ltab' + (lvl==='beginner'?' active-beg':'');
+    if(bi) bi.className = 'ltab' + (lvl==='intermediate'?' active-int':'');
+  }
+}
+
+function toggleLesson(id){
+  const card = document.getElementById(id);
+  const wasOpen = card.classList.contains('open');
+  card.classList.toggle('open');
+  if(!wasOpen){ completed.add(id); updateProg(); }
+}
+
+function answer(btn, result){
+  const opts = btn.closest('.quiz-opts').querySelectorAll('.qopt');
+  opts.forEach(o=>o.disabled=true);
+  btn.classList.add(result);
+  const fb = btn.closest('.quiz').querySelector('.qfb');
+  if(fb){
+    if(result==='wrong') fb.textContent = '❌ Not quite — review the lesson above.';
+    fb.classList.add('show');
+  }
+  if(result==='correct'){
+    const card = btn.closest('.lesson');
+    if(card){ completed.add(card.id); updateProg(); }
+  }
+}
+
+function updateProg(){
+  const pct = Math.round((completed.size/TOTAL)*100);
+  document.getElementById('prog-fill').style.width = pct+'%';
+  document.getElementById('prog-pct').textContent = pct+'%';
+}
+
+// Init
+setGlobalLevel('beginner');
+</script>
+</body>
+</html>
